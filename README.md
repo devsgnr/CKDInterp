@@ -1,5 +1,5 @@
-## ML-RUN
-A small repository where I work on data science and machine learning mini-project. Think of this as a place where I come to learn and also have fun while learning.
+## CPE 599
+Final Year Project
 
 ---
 
@@ -14,8 +14,3 @@ To create you environment using `pip` you can go ahead and run the following com
 ```bash
 $ pip install -r ./pip/requirements.txt
 ```
-
----
-
-Current Experiments
-* Titanic - Machine Learning for Disaster [here](https://github.com/devsgnr/ml-run/tree/main/%40titanic)
