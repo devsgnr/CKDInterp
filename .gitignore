@@ -1,3 +1,4 @@
 env
 quantum/env
 .DS_Store
+.conda
