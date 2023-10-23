@@ -55,7 +55,13 @@ class GHZQuantumCircuit:
 
         # Compute Probabilities For Each State
         probabilities = counts / self.shots
+
+        # Broadcast
+        broadcast = states * probabilities
+
         # Get State Expectation
-        expectation = np.sum(states * probabilities)
+        expectation = np.sum(broadcast)
+
+        print(counts, states * probabilities, probabilities, broadcast)
 
         return np.array([expectation])

@@ -28,8 +28,8 @@ class HybridFunction(Function):
 
         gradients = []
         for i in range(len(input_list)):
-            expectation_right = ctx.quantum_circuit.run(shift_right[i])
-            expectation_left = ctx.quantum_circuit.run(shift_left[i])
+            expectation_right = ctx.quantum_circuit.run(shift_right[i])[0]
+            expectation_left = ctx.quantum_circuit.run(shift_left[i])[0]
 
             gradient = torch.tensor([expectation_right]) - torch.tensor(
                 [expectation_left]
@@ -42,7 +42,7 @@ class HybridFunction(Function):
 class Hybrid(nn.Module):
     def __init__(self, backend, shots, shift):
         super(Hybrid, self).__init__()
-        self.quantum_circuit = GHZQuantumCircuit(backend, shots)
+        self.quantum_circuit = GHZQuantumCircuit(backend, shots, 3)
         self.shift = shift
 
     def forward(self, input):
