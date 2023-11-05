@@ -1,6 +1,7 @@
 import numpy as np
 import qiskit
 from qiskit import transpile, assemble
+from qiskit import QuantumCircuit
 
 
 # The GHZQuantumCircuit class is based on the GHZ state
@@ -8,10 +9,10 @@ from qiskit import transpile, assemble
 # gate and the entangling `qubits[0]` to `qubits[1]` and then
 # entangling `qubits[1]` to `qubits[2]`
 class GHZQuantumCircuit:
-    def __init__(self, backend, shots, n_qubits=3):
+    def __init__(self, backend, shots, num_qubits=3):
         # -- Quantum Circuit Definition
-        self._circuit = qiskit.QuantumCircuit(n_qubits, n_qubits)
-        qubits = [i for i in range(n_qubits)]
+        self.circuit = qiskit.QuantumCircuit(num_qubits)
+        qubits = [i for i in range(num_qubits)]
 
         self.params = [
             qiskit.circuit.Parameter("theta"),
@@ -20,20 +21,20 @@ class GHZQuantumCircuit:
         ]
 
         # -- Greenberger-Horne-Zeilinger (GHZ) State - Entangle 3 Qubits
-        self._circuit.h(qubits[0])
-        self._circuit.ry(self.params[0], qubits[0])
-        self._circuit.cry(self.params[1], qubits[0], qubits[1])
-        self._circuit.cry(self.params[2], qubits[1], qubits[2])
+        self.circuit.h(qubits[0])
+        self.circuit.ry(self.params[0], qubits[0])
+        self.circuit.cry(self.params[1], qubits[0], qubits[1])
+        self.circuit.cry(self.params[2], qubits[1], qubits[2])
         # -- End of Greenberger-Horne-Zeilinger (GHZ) State
 
-        self._circuit.measure_all()
+        self.circuit.measure_all()
         # -- End of Quantum Circuit Definition --
         self.backend = backend
         self.shots = shots
 
     def run(self, thetas):
-        self._circuit = self._circuit.assign_parameters(self.params)
-        transpile_quantum_circuit = transpile(self._circuit, self.backend)
+        self.circuit = self.circuit.assign_parameters(self.params)
+        transpile_quantum_circuit = transpile(self.circuit, self.backend)
 
         quantum_obj = assemble(
             transpile_quantum_circuit,
@@ -56,12 +57,17 @@ class GHZQuantumCircuit:
         # Compute Probabilities For Each State
         probabilities = counts / self.shots
 
-        # Broadcast
-        broadcast = states * probabilities
-
         # Get State Expectation
-        expectation = np.sum(broadcast)
-
-        print(counts, states * probabilities, probabilities, broadcast)
+        expectation = np.sum(states * probabilities)
 
         return np.array([expectation])
+
+
+def GHZCircuit(num_qubit, parameters):
+    circuit = QuantumCircuit(num_qubit)
+    circuit.h(0)
+    circuit.ry(parameters[0], 0)
+    circuit.cry(parameters[1], 0, 1)
+    circuit.cry(parameters[2], 1, 2)
+
+    return circuit
