@@ -1,7 +1,9 @@
 from qiskit.circuit.library import ZZFeatureMap, RealAmplitudes
+from qiskit.quantum_info import SparsePauliOp
+from qiskit.circuit import ParameterVector
 from qiskit_machine_learning.neural_networks import EstimatorQNN
 from qiskit import QuantumCircuit
-from quantum_circuit import GHZCircuit
+from circuits.quantum_circuit import GHZCircuit
 import numpy as np
 from functools import reduce
 
@@ -19,6 +21,7 @@ def CreateQNN():
     ansatz = RealAmplitudes(
         3, entanglement="linear", reps=4, initial_state=initial_qc, insert_barriers=True
     )
+    observable = SparsePauliOp.from_list([("Y" * initial_qc.num_qubits, 3)])
 
     qc = QuantumCircuit(3)
     qc.compose(feature_map, inplace=True)
@@ -26,6 +29,7 @@ def CreateQNN():
 
     QNN = EstimatorQNN(
         circuit=qc,
+        observables=observable,
         input_params=feature_map.parameters,
         weight_params=ansatz.parameters,
         input_gradients=True,
