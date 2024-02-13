@@ -3,7 +3,7 @@ from qiskit.quantum_info import SparsePauliOp
 from qiskit.circuit import ParameterVector
 from qiskit_machine_learning.neural_networks import EstimatorQNN
 from qiskit import QuantumCircuit
-from circuits.quantum_circuit import GHZCircuit
+from quantum_circuit import GHZCircuit
 import numpy as np
 from functools import reduce
 
@@ -28,6 +28,7 @@ def CreateQNN():
     qc.compose(ansatz, inplace=True)
 
     QNN = EstimatorQNN(
+        initial_qc=initial_qc,
         circuit=qc,
         observables=observable,
         input_params=feature_map.parameters,
