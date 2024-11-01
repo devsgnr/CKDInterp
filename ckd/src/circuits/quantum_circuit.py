@@ -3,11 +3,14 @@ import qiskit
 from qiskit import transpile, assemble
 from qiskit import QuantumCircuit
 
-
+"""
 # The GHZQuantumCircuit class is based on the GHZ state
 # run the first qubit `qubits[0]` through a Hadamard
 # gate and the entangling `qubits[0]` to `qubits[1]` and then
 # entangling `qubits[1]` to `qubits[2]`
+"""
+
+
 class GHZQuantumCircuit:
     def __init__(self, backend, shots, num_qubits=3):
         # -- Quantum Circuit Definition

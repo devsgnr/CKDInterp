@@ -9,7 +9,6 @@ class HybridQuantumClassifier(nn.Module):
         self.fc1 = nn.Linear(10, 5, dtype=torch.float32)
         self.fc2 = nn.Linear(5, 3, dtype=torch.float32)
         self.fc3 = nn.Linear(3, 3, dtype=torch.float32)
-        self.fc4 = nn.Linear(6, 3, dtype=torch.float32)
         self.relu = nn.ReLU()
         self.sigmoid = nn.Sigmoid()
         self.qnn = TorchConnector(qnn)
