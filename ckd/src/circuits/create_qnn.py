@@ -1,6 +1,5 @@
 from qiskit.circuit.library import ZZFeatureMap, RealAmplitudes
 from qiskit.quantum_info import SparsePauliOp
-from qiskit.circuit import ParameterVector
 from qiskit_machine_learning.neural_networks import EstimatorQNN
 from qiskit import QuantumCircuit
 import numpy as np
@@ -18,10 +17,10 @@ def CreateQNN():
         return coeff
 
     feature_map = ZZFeatureMap(
-        3, entanglement="linear", reps=1, insert_barriers=True, data_map_func=map_data
+        3, entanglement="linear", reps=2, insert_barriers=True, data_map_func=map_data
     )
     ansatz = RealAmplitudes(
-        3, entanglement="linear", reps=1, initial_state=initial_qc, insert_barriers=True
+        3, entanglement="linear", reps=2, initial_state=initial_qc, insert_barriers=True
     )
     observable = SparsePauliOp.from_list([("Y" * initial_qc.num_qubits, 3)])
 

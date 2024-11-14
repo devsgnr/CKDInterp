@@ -22,10 +22,10 @@ class HybridBundler:
         dataset = TensorDataset(x, y)
         train_loader = DataLoader(dataset, batch_size=self.batch_size)
 
-        optimizer = self.optim(self.model.parameters(), lr=0.001)
+        optimizer = self.optim(self.model.parameters(), lr=self.lr)
         loss_function = self.loss_fn()
 
-        epochs = 10
+        epochs = self.epochs
         loss_list = []
         self.model.train()
 
@@ -51,7 +51,9 @@ class HybridBundler:
             torch.save(self.model.state_dict(), "../trained_model.pt")
 
     def predict(self, x, y):
-        self.test_model.load_state_dict(torch.load("../trained_model.pt"))
+        self.test_model.load_state_dict(
+            torch.load("../trained_model.pt", weights_only=True)
+        )
 
         dataset = TensorDataset(x, y)
         test_loader = DataLoader(dataset, batch_size=self.batch_size)
@@ -72,9 +74,3 @@ class HybridBundler:
 
                 # loss = self.loss_fn(output, target)
                 # total_test_loss.append(loss.item())
-
-            print(
-                "Performance Data: \nAccuracy: {:.2f}%".format(
-                    correct / len(test_loader) / self.batch_size * 100,
-                )
-            )
