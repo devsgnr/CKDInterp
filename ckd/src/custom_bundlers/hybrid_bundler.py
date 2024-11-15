@@ -19,9 +19,6 @@ class HybridBundler:
         self.prediction = []
 
     def fit(self, x, y):
-        dataset = TensorDataset(x, y)
-        train_loader = DataLoader(dataset, batch_size=self.batch_size)
-
         optimizer = self.optim(self.model.parameters(), lr=self.lr)
         loss_function = self.loss_fn()
 
@@ -31,10 +28,10 @@ class HybridBundler:
 
         for epoch in range(epochs):
             total_loss = []
-            for _, (data, target) in enumerate(train_loader):
-                optimizer.zero_grad(set_to_none=True)
-                output = self.model(data).to(torch.float32)
-                loss = loss_function(output, target)
+            for _, _ in enumerate([x, y]):
+                optimizer.zero_grad()
+                output = self.model(x).to(torch.float32)
+                loss = loss_function(output, y)
                 loss.backward()
                 optimizer.step()
                 total_loss.append(loss.item())
@@ -50,27 +47,22 @@ class HybridBundler:
             self.train_loss = loss_list
             torch.save(self.model.state_dict(), "../trained_model.pt")
 
-    def predict(self, x, y):
+    def predict(self, x, verbose=False):
         self.test_model.load_state_dict(
             torch.load("../trained_model.pt", weights_only=True)
         )
 
-        dataset = TensorDataset(x, y)
-        test_loader = DataLoader(dataset, batch_size=self.batch_size)
-
         self.test_model.eval()
 
-        total_test_loss = []
-
         with torch.no_grad():
-            correct = 0
-            for _, (data, target) in enumerate(test_loader):
-                output = self.test_model(data).to(torch.float32)
+            for X in [x]:
+                output = self.test_model(X).to(torch.float32)
                 if len(output.shape) == 1:
                     output = output.reshape(1, *output.shape)
                 pred = output.argmax(dim=1, keepdim=True)
-                correct += pred.eq(target.view_as(pred)).sum().item()
-                self.prediction.append(pred.eq(target.view_as(pred)).sum().item())
+                self.prediction.append(pred[:, 0])
 
-                # loss = self.loss_fn(output, target)
-                # total_test_loss.append(loss.item())
+            if verbose:
+                print("Predictions: ", self.prediction)
+
+            return torch.cat(self.prediction, dim=0)
