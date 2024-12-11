@@ -1,8 +1,3 @@
-import numpy as np
-import torch
-import torch.nn as nn
-from qiskit import Aer, transpile, assemble
-from qiskit_aer import AerSimulator
 from qiskit import QuantumCircuit
 
 """
@@ -16,32 +11,10 @@ from qiskit import QuantumCircuit
 def GHZCircuit(num_qubit, parameters):
     circuit = QuantumCircuit(num_qubit)
     circuit.h(0)
-    circuit.ry(parameters[0], 0)
-    circuit.cry(parameters[1], 0, 1)
+    circuit.rx(parameters[0], 0)
+    circuit.crx(parameters[1], 0, 1)
     circuit.cry(parameters[2], 1, 2)
     circuit.cx(0, 1)
     circuit.cx(1, 2)
-    circuit.save_statevector()
 
     return circuit
-
-
-class QuantumLayer(nn.Module):
-    def __init__(self, num_qubits=3, method="statevetor"):
-        super(QuantumLayer, self).__init__()
-        self.num_qubits = num_qubits
-        self.method = method
-
-    def run(self):
-        simulator = AerSimulator(method=self.method)
-        initial_qc = GHZCircuit(self.num_qubits, [np.pi, np.pi, np.pi])
-
-        compiled_circuit = transpile(initial_qc, simulator)
-        result = simulator.run(compiled_circuit).result()
-        statevector = result.get_statevector(compiled_circuit)
-
-        return np.real(statevector)
-
-    def forward(self, x):
-        statevector = self.run()
-        return torch.tensor(statevector, dtype=torch.float32)

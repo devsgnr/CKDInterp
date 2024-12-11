@@ -1,18 +1,24 @@
 import torch
 import torch.nn as nn
-from circuits.quantum_circuit import QuantumLayer
+from qiskit_machine_learning.connectors import TorchConnector
 
 
 class HybridQuantumClassifier(nn.Module):
-    def __init__(self):
+    def __init__(self, qnn):
         super(HybridQuantumClassifier, self).__init__()
-        self.fc1 = nn.Linear(10, 8)
-        self.fc2 = nn.Linear(8, 3)
-        self.ql = QuantumLayer(method="statevector")
+        self.fc1 = nn.Linear(10, 5, dtype=torch.float32)
+        self.fc2 = nn.Linear(5, 3, dtype=torch.float32)
+        self.fc3 = nn.Linear(3, 3, dtype=torch.float32)
+        self.fc4 = nn.Linear(6, 3, dtype=torch.float32)
+        self.sigmoid = nn.Sigmoid()
+        self.qnn = TorchConnector(qnn)
 
     def forward(self, x: torch.Tensor):
         x = self.fc1(x)
+        x = self.sigmoid(x)
         x = self.fc2(x)
-        x = self.ql(x)
-
+        x = self.sigmoid(x)
+        x = self.fc3(x)
+        x = self.sigmoid(x)
+        x = self.qnn(x)
         return torch.cat((x, 1 - x), -1)
