@@ -1,4 +1,6 @@
+import numpy as np
 from qiskit import QuantumCircuit
+from qiskit.circuit.library import HGate, RXGate, CRYGate
 
 """
 # The GHZQuantumCircuit class is based on the GHZ state
@@ -8,13 +10,17 @@ from qiskit import QuantumCircuit
 """
 
 
-def GHZCircuit(num_qubit, parameters):
-    circuit = QuantumCircuit(num_qubit)
-    circuit.h(0)
-    circuit.rx(parameters[0], 0)
-    circuit.crx(parameters[1], 0, 1)
-    circuit.cry(parameters[2], 1, 2)
-    circuit.cx(0, 1)
-    circuit.cx(1, 2)
+def GHZCircuit():
+    circuit = QuantumCircuit(3)
+
+    hadamard_gate = HGate()
+    ry_gate = RXGate(np.pi)
+    cry_gate_2 = CRYGate(np.pi / 2, "π/2")
+    cry_gate_3 = CRYGate(np.pi / 4, "π/4")
+
+    circuit.append(hadamard_gate, [0])
+    circuit.append(ry_gate, [0])
+    circuit.append(cry_gate_2, [0, 1])
+    circuit.append(cry_gate_3, [1, 2])
 
     return circuit
