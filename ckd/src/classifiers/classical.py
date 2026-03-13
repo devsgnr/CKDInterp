@@ -6,7 +6,7 @@ import torch.nn as nn
 class CKDClassifier(nn.Module):
     def __init__(self):
         super(CKDClassifier, self).__init__()
-        self.fc1 = nn.Linear(10, 5)
+        self.fc1 = nn.Linear(11, 5)
         self.fc2 = nn.Linear(5, 3)
         self.fc3 = nn.Linear(3, 3)
         self.fc4 = nn.Linear(6, 3)

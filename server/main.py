@@ -21,7 +21,8 @@ model = HybridBundler(
 
 model.model.load_state_dict(
     torch.load(
-        "/Users/emmanuelwatila/Documents/personal/cpe599/server/model/trained_model.pt"
+        "server/model/trained_model.pt",
+        weights_only=True,
     )
 )
 model.model.eval()
@@ -44,9 +45,19 @@ def predict():
         if len(output.shape) == 1:
             output = output.reshape(1, *output.shape)
         pred = output.argmax(dim=1, keepdim=True)
+        probs = output.softmax(dim=1)
         label_idx = pred.item()
+        confidence = probs.max().item() * 100
+        probs = [f"{prob * 100}%" for prob in probs.tolist()[0]]
 
-        return jsonify({"class": label_idx, "label": labels[label_idx]})
+        return jsonify(
+            {
+                "class": label_idx,
+                "prediction": labels[label_idx],
+                "confidence": f"{confidence}%",
+                "probabilities": {"notckd": probs[0], "ckd": probs[1]},
+            }
+        )
 
 
 if __name__ == "__main__":

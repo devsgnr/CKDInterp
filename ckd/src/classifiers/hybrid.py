@@ -6,7 +6,7 @@ from qiskit_machine_learning.connectors import TorchConnector
 class HybridQuantumClassifier(nn.Module):
     def __init__(self, qnn):
         super(HybridQuantumClassifier, self).__init__()
-        self.fc1 = nn.Linear(10, 5, dtype=torch.float32)
+        self.fc1 = nn.Linear(12, 5, dtype=torch.float32)
         self.fc2 = nn.Linear(5, 3, dtype=torch.float32)
         self.fc3 = nn.Linear(3, 3, dtype=torch.float32)
         self.fc4 = nn.Linear(6, 3, dtype=torch.float32)

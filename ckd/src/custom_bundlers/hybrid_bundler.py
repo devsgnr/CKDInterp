@@ -1,14 +1,13 @@
+import os
 import torch
-import numpy as np
 from torch.utils.data import TensorDataset, DataLoader
 
 
 class HybridBundler:
-    def __init__(
-        self, model, loss_fn, optim, batch_size=1, epochs=10, lr=0.001, verbose=False
-    ):
+    def __init__(self, model, loss_fn, optim, batch_size=1, epochs=10, lr=0.01, verbose=False):
         super(HybridBundler, self).__init__()
         self.model = model
+        self.test_model = model
         self.loss_fn = loss_fn
         self.optim = optim
         self.epochs = epochs
@@ -19,6 +18,14 @@ class HybridBundler:
         self.prediction = []
 
     def fit(self, x, y):
+        filepath = "./model/trained_model.pt"
+
+        if os.path.exists(filepath):
+            print("Deleting existing model file...")
+            os.remove(filepath)
+        else:
+            print("Ignoring, no model file found...")
+
         dataset = TensorDataset(x, y)
         train_loader = DataLoader(dataset, batch_size=self.batch_size)
 
@@ -47,24 +54,23 @@ class HybridBundler:
                 )
 
             self.train_loss = loss_list
-            torch.save(self.model.state_dict(), "../trained_model.pt")
 
-    def predict(self, x, y):
-        self.model.load_state_dict(torch.load("../trained_model.pt", weights_only=True))
-        dataset = TensorDataset(x, y)
+        print("Saving model file")
+        torch.save(self.model.state_dict(), "./model/trained_model.pt")
+
+    def predict(self, x):
+        self.test_model.load_state_dict(torch.load("./model/trained_model.pt", weights_only=True))
+        dataset = TensorDataset(x)
         test_loader = DataLoader(dataset, batch_size=self.batch_size)
 
-        self.model.eval()
+        self.test_model.eval()
 
         with torch.no_grad():
-            for _, (data, target) in enumerate(test_loader):
-                output = self.model(data).to(torch.float32)
+            for _, (data,) in enumerate(test_loader):
+                output = self.test_model(data).to(torch.float32)
                 if len(output.shape) == 1:
                     output = output.reshape(1, *output.shape)
                 pred = output.argmax(dim=1, keepdim=True)
                 self.prediction.extend(pred.cpu().numpy().flatten())
-
-            accuracy = sum(np.array(self.prediction) == y.cpu().numpy()) / len(y) * 100
-            print(f"Performance Data: \nAccuracy: {accuracy:.2f}%")
 
             return torch.tensor(self.prediction)
