@@ -2,10 +2,11 @@
 
 ---
 
-| Research project by:      |                                         |
-| ------------------------- | --------------------------------------- |
-| Emmanuel Watila (B.Eng)   | Maiduguri, Borno, Nigeria               |
-| Peter Yusuf Dibal (Ph.D.) | University of Maiduguri, Borno, Nigeria |
+| Research project by:         |                                         |
+| ---------------------------- | --------------------------------------- |
+| Emmanuel Watila (B.Eng)      | University of Maiduguri, Borno, Nigeria |
+| Peter Yusuf Dibal (Ph.D.)    | University of Maiduguri, Borno, Nigeria |
+| Stephen Joseph Bassi (Ph.D.) | University of Maiduguri, Borno, Nigeria |
 
 ---
 
@@ -17,18 +18,18 @@ Keywords: Quantum machine learning, feed-forward neural networks, QSVC, support 
 
 ### Hybrid Quantum-Classical Neural Network
 
-| Metric    | Value              |
-| --------- | ------------------ |
-| Accuracy  | 99.13%             |
-| F1 Score  | 99.03%             |
-| Precision | 99.03%             |
-| Recall    | 100.0%             |
+| Metric    | Value  |
+| --------- | ------ |
+| Accuracy  | 99.13% |
+| F1 Score  | 99.03% |
+| Precision | 99.03% |
+| Recall    | 100.0% |
 
 ### Quantum Support Vector Classifier
 
-| Metric    | Value              |
-| --------- | ------------------ |
-| Accuracy  | 99.12%             |
-| F1 Score  | 98.70%             |
-| Precision | 100.0%             |
-| Recall    | 97.43%             |
+| Metric    | Value  |
+| --------- | ------ |
+| Accuracy  | 99.12% |
+| F1 Score  | 98.70% |
+| Precision | 100.0% |
+| Recall    | 97.43% |

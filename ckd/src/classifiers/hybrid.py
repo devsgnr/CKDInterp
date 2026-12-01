@@ -2,23 +2,20 @@ import torch
 import torch.nn as nn
 from qiskit_machine_learning.connectors import TorchConnector
 
+def Build_Front(n_features=13):
+    return nn.Sequential(
+        nn.Linear(n_features, 6),
+        nn.Sigmoid(),
+        nn.Linear(6, 3),
+        nn.Sigmoid(),
+    )
 
 class HybridQuantumClassifier(nn.Module):
-    def __init__(self, qnn):
+    def __init__(self, qnn, n_features=13):
         super(HybridQuantumClassifier, self).__init__()
-        self.fc1 = nn.Linear(12, 5, dtype=torch.float32)
-        self.fc2 = nn.Linear(5, 3, dtype=torch.float32)
-        self.fc3 = nn.Linear(3, 3, dtype=torch.float32)
-        self.fc4 = nn.Linear(6, 3, dtype=torch.float32)
-        self.sigmoid = nn.Sigmoid()
-        self.qnn = TorchConnector(qnn)
+        self.front = Build_Front(n_features)
+        self.QNN = TorchConnector(qnn)
+        self.head = nn.Linear(1, 2)
 
     def forward(self, x: torch.Tensor):
-        x = self.fc1(x)
-        x = self.sigmoid(x)
-        x = self.fc2(x)
-        x = self.sigmoid(x)
-        x = self.fc3(x)
-        x = self.sigmoid(x)
-        x = self.qnn(x)
-        return torch.cat((x, 1 - x), -1)
+        return self.head(self.QNN(self.front(x)))

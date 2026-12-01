@@ -1,33 +1,39 @@
 import os
 import torch
+from torch import nn
 from torch.utils.data import TensorDataset, DataLoader
 
 
 class HybridBundler:
-    def __init__(self, model, loss_fn, optim, batch_size=1, epochs=10, lr=0.01, verbose=False):
+    def __init__(self, model, loss_fn, optim, batch_size=1, epochs=10, lr=0.01, seed=42, verbose=False):
         super(HybridBundler, self).__init__()
-        self.model = model
+        self.model: nn.Module = model
         self.test_model = model
         self.loss_fn = loss_fn
         self.optim = optim
         self.epochs = epochs
         self.lr = lr
+        self.seed = seed
         self.batch_size = batch_size
         self.verbose = verbose
         self.train_loss = []
         self.prediction = []
+        self.probabilities = []
 
     def fit(self, x, y):
-        filepath = "./model/trained_model.pt"
+        filepath = f"../model/{self.model._get_name()}/trained_model.pt"
 
         if os.path.exists(filepath):
-            print("Deleting existing model file...")
+            if (self.verbose):
+                print("Deleting existing model file...")
             os.remove(filepath)
         else:
-            print("Ignoring, no model file found...")
+            if (self.verbose):
+                print("Ignoring, no model file found...")
 
         dataset = TensorDataset(x, y)
-        train_loader = DataLoader(dataset, batch_size=self.batch_size)
+        generator = torch.Generator().manual_seed(self.seed)
+        train_loader = DataLoader(dataset, batch_size=self.batch_size, generator=generator, shuffle=True)
 
         optimizer = self.optim(self.model.parameters(), lr=self.lr)
         loss_function = self.loss_fn()
@@ -55,11 +61,18 @@ class HybridBundler:
 
             self.train_loss = loss_list
 
-        print("Saving model file")
-        torch.save(self.model.state_dict(), "./model/trained_model.pt")
+        if(self.verbose):
+            print("Saving model file")
+
+        os.makedirs(os.path.join("..", "model", self.model._get_name()), exist_ok=True)
+
+        torch.save(self.model.state_dict(), f"../model/{self.model._get_name()}/trained_model.pt")
 
     def predict(self, x):
-        self.test_model.load_state_dict(torch.load("./model/trained_model.pt", weights_only=True))
+        self.prediction = []
+        self.probabilities = []
+        
+        self.test_model.load_state_dict(torch.load(f"../model/{self.model._get_name()}/trained_model.pt", weights_only=True))
         dataset = TensorDataset(x)
         test_loader = DataLoader(dataset, batch_size=self.batch_size)
 
@@ -72,5 +85,6 @@ class HybridBundler:
                     output = output.reshape(1, *output.shape)
                 pred = output.argmax(dim=1, keepdim=True)
                 self.prediction.extend(pred.cpu().numpy().flatten())
+                self.probabilities.extend(torch.softmax(output, dim=1)[:, 0].cpu().numpy().tolist())
 
             return torch.tensor(self.prediction)

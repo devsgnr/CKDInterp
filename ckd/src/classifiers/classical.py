@@ -1,26 +1,16 @@
 import torch
 import torch.nn as nn
 
-
-# Create our custom classifier - called CKDClassifier
+# Create Classical classifier - called CKDClassifier
 class CKDClassifier(nn.Module):
     def __init__(self):
         super(CKDClassifier, self).__init__()
-        self.fc1 = nn.Linear(11, 5)
-        self.fc2 = nn.Linear(5, 3)
-        self.fc3 = nn.Linear(3, 3)
-        self.fc4 = nn.Linear(6, 3)
-        self.fc5 = nn.Linear(3, 1)
-        self.sigmoid = nn.Sigmoid()
-        self.relu = nn.ReLU()
-        self.output = nn.Linear(1, 1)
+        self.Linear1 = nn.Linear(13, 6, dtype=torch.float32)
+        self.Linear2 = nn.Linear(6, 3, dtype=torch.float32)
+        self.Head = nn.Linear(3, 2, dtype=torch.float32)
+        self.Sigmoid = nn.Sigmoid()
 
     def forward(self, x: torch.Tensor):
-        x = self.fc1(x)
-        x = self.sigmoid(x)
-        x = self.fc2(x)
-        x = self.sigmoid(x)
-        x = self.fc3(x)
-        x = self.sigmoid(x)
-        x = self.fc5(x)
-        return x
+        x = self.Sigmoid(self.Linear1(x))
+        x = self.Sigmoid(self.Linear2(x))
+        return self.Head(x)

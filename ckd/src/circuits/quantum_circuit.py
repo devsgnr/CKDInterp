@@ -1,5 +1,6 @@
 import numpy as np
 from qiskit import QuantumCircuit
+from qiskit.circuit import Parameter
 from qiskit.circuit.library import HGate, RXGate, CRYGate
 
 """
@@ -11,16 +12,15 @@ from qiskit.circuit.library import HGate, RXGate, CRYGate
 
 
 def GHZCircuit():
-    circuit = QuantumCircuit(3)
+    circuit = QuantumCircuit(3, name="ParametricGHZCircuit")
 
-    hadamard_gate = HGate()
-    ry_gate = RXGate(np.pi)
-    cry_gate_2 = CRYGate(np.pi / 2, "π/2")
-    cry_gate_3 = CRYGate(np.pi / 4, "π/4")
+    theta_rx = Parameter("θ_rx")
+    theta_cry1 = Parameter("θ_cry1")
+    theta_cry2 = Parameter("θ_cry2")
 
-    circuit.append(hadamard_gate, [0])
-    circuit.append(ry_gate, [0])
-    circuit.append(cry_gate_2, [0, 1])
-    circuit.append(cry_gate_3, [1, 2])
+    circuit.append(HGate(), [0])
+    circuit.append(RXGate(theta_rx), [0])
+    circuit.append(CRYGate(theta_cry1), [0, 1])
+    circuit.append(CRYGate(theta_cry2), [1, 2])
 
     return circuit

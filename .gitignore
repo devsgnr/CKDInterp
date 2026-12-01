@@ -3,5 +3,6 @@ quantum/env
 .DS_Store
 .conda
 .env
+.venv
 .qiskit
 __pycache__
