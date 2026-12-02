@@ -1,0 +1,108 @@
+from dataclasses import dataclass, field
+
+import json
+import os
+import numpy as np
+
+@dataclass
+class AnalysisPipeline:
+    model_name: str = field(default_factory=str, compare=False, repr=False)
+
+    # Default Path
+    path = os.path.join("..", "..", "data", "result")
+
+    # Information Variable
+    metrics: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
+    reports: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
+
+    metrics_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
+    reports_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
+
+    """
+    ### Open Method `_open`
+
+    Opens the JSON dump for the specified model's metrics, and move
+    """
+    def _open(self):
+        self.metrics = json.load(open(os.path.join(self.path, self.model_name, "metrics.json")))
+        self.reports = json.load(open(os.path.join(self.path, self.model_name, "classification_reports.json")))
+
+    """
+    ### Mean of Metrics `_mean_metrics`
+
+    Calculate the means of the metrics for the specified model and standard deviation for
+    each metric in the dictionary
+    """
+    def _mean_metrics(self):
+        for key in self.metrics[0]:
+            # Skip id and model_name
+            if key == "id" or key == "model_name": continue
+            # Collect values and run mean and std calculations
+            values = [run[key] for run in self.metrics]
+
+            # Exception for Brier Score
+            dp = 4 if key == "brier" else 2
+
+            self.metrics_summary[key] = {
+                "model_name": self.model_name,
+                "mean": float(np.round(np.mean(values), dp)),
+                "std": float(np.round(np.std(values, ddof=1), dp)),
+            }
+
+    """
+    ### Mean of Classification Reports `_mean_reports`
+
+    Calculate the means of the reports for the specified model and standard deviation for
+    each report in the dictionary
+    """
+    def _mean_reports(self):
+        for key in self.reports[0]:
+            # Skip id and model_name
+            if key == "id" or key == "model_name": continue
+
+            # Scalar entries (e.g. accuracy)
+            if not isinstance(self.reports[0][key], dict):
+                values = [run[key] * 100 for run in self.reports]
+                self.reports_summary[key] = {
+                    "model_name": self.model_name,
+                    "mean": float(np.round(np.mean(values), 2)),
+                    "std": float(np.round(np.std(values, ddof=1), 4)),
+                }
+                continue
+
+            # Nested entries (classes "0", "1", "macro avg", "weighted avg")
+            self.reports_summary[key] = {"model_name": self.model_name}
+            for metric in self.reports[0][key]:
+                values = [run[key][metric] for run in self.reports]
+
+                # Support is a fixed count, not a score, so keep it as-is
+                if metric == "support":
+                    self.reports_summary[key][metric] = int(values[0])
+                    continue
+
+                self.reports_summary[key][metric] = {
+                    "mean": float(np.round(np.mean(values) * 100, 2)),
+                    "std": float(np.round(np.std(values, ddof=1), 4)),
+                }
+
+    """
+    ### Save Metrics Summary `_save_metrics_summary`
+
+    Save the summary as a JSON file in the same result folder for each model
+    """
+    def _save_summary(self):
+        with open(os.path.join(self.path, self.model_name, "metrics_summary.json"), "w") as f:
+            json.dump(self.metrics_summary, f, indent=4)
+        with open(os.path.join(self.path, self.model_name, "reports_summary.json"), "w") as f:
+            json.dump(self.reports_summary, f, indent=4)
+
+    """
+    ### Run Method `run`
+
+    Runs the entire pipeline
+    """
+    def run(self):
+        self._open()
+        self._mean_metrics()
+        self._mean_reports()
+        self._save_summary()

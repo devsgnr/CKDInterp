@@ -1,0 +1,32 @@
+{
+    "accuracy": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 99.0,
+        "std": 0.53
+    },
+    "f1_score": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 99.19,
+        "std": 0.43
+    },
+    "precision": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 100.0,
+        "std": 0.0
+    },
+    "recall": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 98.4,
+        "std": 0.84
+    },
+    "auc": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 99.68,
+        "std": 0.5
+    },
+    "brier": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 0.0098,
+        "std": 0.0043
+    }
+}

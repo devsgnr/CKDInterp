@@ -1,0 +1,71 @@
+{
+    "0": {
+        "model_name": "BypassClassifier",
+        "precision": {
+            "mean": 100.0,
+            "std": 0.0
+        },
+        "recall": {
+            "mean": 98.67,
+            "std": 0.0
+        },
+        "f1-score": {
+            "mean": 99.33,
+            "std": 0.0
+        },
+        "support": 75
+    },
+    "1": {
+        "model_name": "BypassClassifier",
+        "precision": {
+            "mean": 97.83,
+            "std": 0.0
+        },
+        "recall": {
+            "mean": 100.0,
+            "std": 0.0
+        },
+        "f1-score": {
+            "mean": 98.9,
+            "std": 0.0
+        },
+        "support": 45
+    },
+    "accuracy": {
+        "model_name": "BypassClassifier",
+        "mean": 99.17,
+        "std": 0.0
+    },
+    "macro avg": {
+        "model_name": "BypassClassifier",
+        "precision": {
+            "mean": 98.91,
+            "std": 0.0
+        },
+        "recall": {
+            "mean": 99.33,
+            "std": 0.0
+        },
+        "f1-score": {
+            "mean": 99.11,
+            "std": 0.0
+        },
+        "support": 120
+    },
+    "weighted avg": {
+        "model_name": "BypassClassifier",
+        "precision": {
+            "mean": 99.18,
+            "std": 0.0
+        },
+        "recall": {
+            "mean": 99.17,
+            "std": 0.0
+        },
+        "f1-score": {
+            "mean": 99.17,
+            "std": 0.0
+        },
+        "support": 120
+    }
+}

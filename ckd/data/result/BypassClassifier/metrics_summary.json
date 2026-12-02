@@ -1,0 +1,32 @@
+{
+    "accuracy": {
+        "model_name": "BypassClassifier",
+        "mean": 99.17,
+        "std": 0.0
+    },
+    "f1_score": {
+        "model_name": "BypassClassifier",
+        "mean": 99.33,
+        "std": 0.0
+    },
+    "precision": {
+        "model_name": "BypassClassifier",
+        "mean": 100.0,
+        "std": 0.0
+    },
+    "recall": {
+        "model_name": "BypassClassifier",
+        "mean": 98.67,
+        "std": 0.0
+    },
+    "auc": {
+        "model_name": "BypassClassifier",
+        "mean": 99.85,
+        "std": 0.0
+    },
+    "brier": {
+        "model_name": "BypassClassifier",
+        "mean": 0.0087,
+        "std": 0.0009
+    }
+}

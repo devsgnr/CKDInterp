@@ -1,0 +1,32 @@
+{
+    "accuracy": {
+        "model_name": "CKDClassifier",
+        "mean": 98.83,
+        "std": 0.43
+    },
+    "f1_score": {
+        "model_name": "CKDClassifier",
+        "mean": 99.06,
+        "std": 0.35
+    },
+    "precision": {
+        "model_name": "CKDClassifier",
+        "mean": 99.73,
+        "std": 0.56
+    },
+    "recall": {
+        "model_name": "CKDClassifier",
+        "mean": 98.4,
+        "std": 0.56
+    },
+    "auc": {
+        "model_name": "CKDClassifier",
+        "mean": 99.84,
+        "std": 0.03
+    },
+    "brier": {
+        "model_name": "CKDClassifier",
+        "mean": 0.0106,
+        "std": 0.0025
+    }
+}
