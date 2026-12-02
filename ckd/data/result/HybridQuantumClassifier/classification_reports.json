@@ -1,29 +1,291 @@
 [
     {
         "id": 0,
+        "model_name": "HybridQuantumClassifier",
         "0": {
             "precision": 1.0,
-            "recall": 0.9733333333333334,
-            "f1-score": 0.9864864864864865,
+            "recall": 0.96,
+            "f1-score": 0.9795918367346939,
             "support": 75.0
         },
         "1": {
-            "precision": 0.9574468085106383,
+            "precision": 0.9375,
             "recall": 1.0,
-            "f1-score": 0.9782608695652174,
+            "f1-score": 0.967741935483871,
             "support": 45.0
         },
-        "accuracy": 0.9833333333333333,
+        "accuracy": 0.975,
         "macro avg": {
-            "precision": 0.9787234042553192,
-            "recall": 0.9866666666666667,
-            "f1-score": 0.982373678025852,
+            "precision": 0.96875,
+            "recall": 0.98,
+            "f1-score": 0.9736668861092824,
             "support": 120.0
         },
         "weighted avg": {
-            "precision": 0.9840425531914894,
-            "recall": 0.9833333333333333,
-            "f1-score": 0.9834018801410106,
+            "precision": 0.9765625,
+            "recall": 0.975,
+            "f1-score": 0.9751481237656352,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 1,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 2,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 3,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 4,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 5,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 6,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 7,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 8,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
+            "support": 120.0
+        }
+    },
+    {
+        "id": 9,
+        "model_name": "HybridQuantumClassifier",
+        "0": {
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1-score": 0.9932885906040269,
+            "support": 75.0
+        },
+        "1": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1-score": 0.989010989010989,
+            "support": 45.0
+        },
+        "accuracy": 0.9916666666666667,
+        "macro avg": {
+            "precision": 0.9891304347826086,
+            "recall": 0.9933333333333334,
+            "f1-score": 0.9911497898075079,
+            "support": 120.0
+        },
+        "weighted avg": {
+            "precision": 0.9918478260869565,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916844900066377,
             "support": 120.0
         }
     }
