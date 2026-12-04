@@ -75,8 +75,8 @@ class TrainingPipeline:
 
     Fit the model on the x_train and y_train data
     """
-    def _fit(self):
-        self.model.fit(self.x_train, self.y_train)
+    def _fit(self, i_th: int):
+        self.model.fit(self.x_train, self.y_train, i_th=i_th)
 
     """
     ### Generate Metric Method `_generate_metric`
@@ -145,8 +145,8 @@ class TrainingPipeline:
         self._open()
         # Run Training
         for i in range(num_of_runs):
-            self._model_factory(42 + i)
-            self._fit()
+            self._model_factory(seed=42 + i)
+            self._fit(i_th=i)
             self._generate_metric(i_th=i)
         # Save the Metric & Report as JSON
         self._save()

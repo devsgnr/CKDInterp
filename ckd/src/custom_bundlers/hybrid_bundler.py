@@ -20,8 +20,8 @@ class HybridBundler:
         self.prediction = []
         self.probabilities = []
 
-    def fit(self, x, y):
-        filepath = f"../model/{self.model._get_name()}/trained_model.pt"
+    def fit(self, x, y, i_th: int = 0):
+        filepath = f"../model/{self.model._get_name()}/trained_model_{i_th}.pt"
 
         if os.path.exists(filepath):
             if (self.verbose):
@@ -66,13 +66,13 @@ class HybridBundler:
 
         os.makedirs(os.path.join("..", "model", self.model._get_name()), exist_ok=True)
 
-        torch.save(self.model.state_dict(), f"../model/{self.model._get_name()}/trained_model.pt")
+        torch.save(self.model.state_dict(), f"../model/{self.model._get_name()}/trained_model_{i_th}.pt")
 
-    def predict(self, x):
+    def predict(self, x, i_th: int = 0):
         self.prediction = []
         self.probabilities = []
         
-        self.test_model.load_state_dict(torch.load(f"../model/{self.model._get_name()}/trained_model.pt", weights_only=True))
+        self.test_model.load_state_dict(torch.load(f"../model/{self.model._get_name()}/trained_model_{i_th}.pt", weights_only=True))
         dataset = TensorDataset(x)
         test_loader = DataLoader(dataset, batch_size=self.batch_size)
 

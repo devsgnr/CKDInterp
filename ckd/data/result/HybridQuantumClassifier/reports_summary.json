@@ -6,65 +6,65 @@
             "std": 0.0
         },
         "recall": {
-            "mean": 98.4,
-            "std": 0.0084
+            "mean": 96.0,
+            "std": 0.0
         },
         "f1-score": {
-            "mean": 99.19,
-            "std": 0.0043
+            "mean": 97.96,
+            "std": 0.0
         },
         "support": 75
     },
     "1": {
         "model_name": "HybridQuantumClassifier",
         "precision": {
-            "mean": 97.42,
-            "std": 0.0129
+            "mean": 93.75,
+            "std": 0.0
         },
         "recall": {
             "mean": 100.0,
             "std": 0.0
         },
         "f1-score": {
-            "mean": 98.69,
-            "std": 0.0067
+            "mean": 96.77,
+            "std": 0.0
         },
         "support": 45
     },
     "accuracy": {
         "model_name": "HybridQuantumClassifier",
-        "mean": 99.0,
-        "std": 0.527
+        "mean": 97.5,
+        "std": 0.0
     },
     "macro avg": {
         "model_name": "HybridQuantumClassifier",
         "precision": {
-            "mean": 98.71,
-            "std": 0.0064
+            "mean": 96.88,
+            "std": 0.0
         },
         "recall": {
-            "mean": 99.2,
-            "std": 0.0042
+            "mean": 98.0,
+            "std": 0.0
         },
         "f1-score": {
-            "mean": 98.94,
-            "std": 0.0055
+            "mean": 97.37,
+            "std": 0.0
         },
         "support": 120
     },
     "weighted avg": {
         "model_name": "HybridQuantumClassifier",
         "precision": {
-            "mean": 99.03,
-            "std": 0.0048
+            "mean": 97.66,
+            "std": 0.0
         },
         "recall": {
-            "mean": 99.0,
-            "std": 0.0053
+            "mean": 97.5,
+            "std": 0.0
         },
         "f1-score": {
-            "mean": 99.0,
-            "std": 0.0052
+            "mean": 97.51,
+            "std": 0.0
         },
         "support": 120
     }
