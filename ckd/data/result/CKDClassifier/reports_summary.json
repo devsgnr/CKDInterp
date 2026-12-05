@@ -2,69 +2,69 @@
     "0": {
         "model_name": "CKDClassifier",
         "precision": {
-            "mean": 100.0,
-            "std": 0.0
+            "mean": 99.73,
+            "std": 0.0056
         },
         "recall": {
-            "mean": 98.67,
-            "std": 0.0
+            "mean": 98.4,
+            "std": 0.0056
         },
         "f1-score": {
-            "mean": 99.33,
-            "std": 0.0
+            "mean": 99.06,
+            "std": 0.0035
         },
         "support": 75
     },
     "1": {
         "model_name": "CKDClassifier",
         "precision": {
-            "mean": 97.83,
-            "std": 0.0
+            "mean": 97.4,
+            "std": 0.0087
         },
         "recall": {
-            "mean": 100.0,
-            "std": 0.0
+            "mean": 99.56,
+            "std": 0.0094
         },
         "f1-score": {
-            "mean": 98.9,
-            "std": 0.0
+            "mean": 98.46,
+            "std": 0.0057
         },
         "support": 45
     },
     "accuracy": {
         "model_name": "CKDClassifier",
-        "mean": 99.17,
-        "std": 0.0
+        "mean": 98.83,
+        "std": 0.4303
     },
     "macro avg": {
         "model_name": "CKDClassifier",
         "precision": {
-            "mean": 98.91,
-            "std": 0.0
+            "mean": 98.57,
+            "std": 0.0046
         },
         "recall": {
-            "mean": 99.33,
-            "std": 0.0
+            "mean": 98.98,
+            "std": 0.0048
         },
         "f1-score": {
-            "mean": 99.11,
-            "std": 0.0
+            "mean": 98.76,
+            "std": 0.0046
         },
         "support": 120
     },
     "weighted avg": {
         "model_name": "CKDClassifier",
         "precision": {
-            "mean": 99.18,
-            "std": 0.0
+            "mean": 98.86,
+            "std": 0.0042
         },
         "recall": {
-            "mean": 99.17,
-            "std": 0.0
+            "mean": 98.83,
+            "std": 0.0043
         },
         "f1-score": {
-            "mean": 99.17,
-            "std": 0.0
+            "mean": 98.84,
+            "std": 0.0043
         },
         "support": 120
     }

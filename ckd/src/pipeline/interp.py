@@ -39,6 +39,11 @@ class InterpretabilityPipeline:
     
 
     def _model_factory(self, seed: int):
+        """
+        ### Model Factory `_model_factory`
+        
+        Create a new nth model used for training (fitting) with a difference at each `i`
+        """
         manual_seed(seed)
         net = self.net_factory()
         self.model = HybridBundler(
@@ -53,15 +58,31 @@ class InterpretabilityPipeline:
         )
 
     def _ig_factory(self):
+        """
+        ### Integrated Gradient Factory `_ig_factory`
+        
+        Create an integrated gradient function used for feature attribution on nth model
+        """
         self.ig = IntegratedGradients(self.model.model)
 
     def _load_model(self, i_th: int):
+        """
+        ### Load Model Method `_load_model`
+        
+        Load the corresponding nth model for evaluation to extract the feature attribution
+        """
         self.model_dir_path = os.path.join("..", "model", self.model.model._get_name())
         self.model_path = os.path.join(self.model_dir_path, f"trained_model_{i_th}.pt")
         self.model.model.load_state_dict(load(self.model_path, weights_only=True))
         self.model.model.eval()
 
     def _open(self):
+        """
+        ### Open Method `_open`
+        
+        Open the train and test dataset and prepare them for creating baselines and running
+        feature attribution on the nth model
+        """
         self.dataset_dir_path = os.path.join("..", "..", "data", "processed")
         self.test_set_path = os.path.join(self.dataset_dir_path, "test_data.csv")
 
@@ -72,6 +93,12 @@ class InterpretabilityPipeline:
         self.x_tensors = DataLoader(TensorDataset(self.test_set))
 
     def _get_predictions(self):
+        """
+        ### Get Prediction Method `_get_prediction`
+        
+        Get predicition from the nth model and setting it as the target for the Integradient
+        Gradient method
+        """
         self.predictions = []
 
         with no_grad():
@@ -81,8 +108,14 @@ class InterpretabilityPipeline:
                 self.predictions.extend(pred.cpu().numpy().flatten())
 
     def _run_feature_attr(self, i_th: int):
+        """
+        ### Run Feature Attribution Method `_run_feature_attr`
+        
+        Get feature attribution from the nth model and appending result of each ith run
+        to a `list[dict]` to be dumped as JSON
+        """
         self.train_set_path = os.path.join(self.dataset_dir_path, "train_data.csv")
-        _train = pd.read_csv(self.test_set_path).drop(columns=['class'])
+        _train = pd.read_csv(self.train_set_path).drop(columns=['class'])
         _train_mean = tensor(_train.to_numpy(), dtype=float32).mean(dim=0, keepdim=True)
         _baseline = _train_mean.expand_as(self.test_set)
 
@@ -112,6 +145,12 @@ class InterpretabilityPipeline:
         
 
     def _save(self):
+        """
+        # Save Method `_save`
+        
+        Used to dump the processed feature attribution in a JSON file with proper
+        identation.
+        """
         base_path = os.path.join("..", "..", "data", "result", self.model.model._get_name())
         
         os.makedirs(os.path.join(base_path), exist_ok=True)
@@ -122,6 +161,12 @@ class InterpretabilityPipeline:
             json.dump(self.global_importance, f, indent=4)
 
     def run(self, num_of_runs: int):
+        """
+        ### Run Method `run`
+        
+        Run the entire interpretability pipeline, finding feature attribution on nth models 
+        and saving them for attributions
+        """
         self._open()
         for i in range(num_of_runs):
             self._model_factory(42)

@@ -68,7 +68,7 @@ class HybridBundler:
 
         torch.save(self.model.state_dict(), f"../model/{self.model._get_name()}/trained_model_{i_th}.pt")
 
-    def predict(self, x, i_th: int = 0):
+    def predict(self, x, i_th: int):
         self.prediction = []
         self.probabilities = []
         

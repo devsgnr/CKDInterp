@@ -18,22 +18,22 @@ class AnalysisPipeline:
     metrics_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
     reports_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
 
-    """
-    ### Open Method `_open`
-
-    Opens the JSON dump for the specified model's metrics, and move
-    """
     def _open(self):
+        """
+        ### Open Method `_open`
+        
+        Opens the JSON dump for the specified model's metrics, and move
+        """
         self.metrics = json.load(open(os.path.join(self.path, self.model_name, "metrics.json")))
         self.reports = json.load(open(os.path.join(self.path, self.model_name, "classification_reports.json")))
 
-    """
-    ### Mean of Metrics `_mean_metrics`
-
-    Calculate the means of the metrics for the specified model and standard deviation for
-    each metric in the dictionary
-    """
     def _mean_metrics(self):
+        """
+        ### Mean of Metrics `_mean_metrics`
+        
+        Calculate the means of the metrics for the specified model and standard deviation for
+        each metric in the dictionary
+        """
         for key in self.metrics[0]:
             # Skip id and model_name
             if key == "id" or key == "model_name": continue
@@ -49,13 +49,14 @@ class AnalysisPipeline:
                 "std": float(np.round(np.std(values, ddof=1), dp)),
             }
 
-    """
-    ### Mean of Classification Reports `_mean_reports`
-
-    Calculate the means of the reports for the specified model and standard deviation for
-    each report in the dictionary
-    """
+    
     def _mean_reports(self):
+        """
+        ### Mean of Classification Reports `_mean_reports`
+        
+        Calculate the means of the reports for the specified model and standard deviation for
+        each report in the dictionary
+        """
         for key in self.reports[0]:
             # Skip id and model_name
             if key == "id" or key == "model_name": continue
@@ -85,23 +86,23 @@ class AnalysisPipeline:
                     "std": float(np.round(np.std(values, ddof=1), 4)),
                 }
 
-    """
-    ### Save Metrics Summary `_save_metrics_summary`
-
-    Save the summary as a JSON file in the same result folder for each model
-    """
     def _save_summary(self):
+        """
+        ### Save Metrics Summary `_save_metrics_summary`
+        
+        Save the summary as a JSON file in the same result folder for each model
+        """
         with open(os.path.join(self.path, self.model_name, "metrics_summary.json"), "w") as f:
             json.dump(self.metrics_summary, f, indent=4)
         with open(os.path.join(self.path, self.model_name, "reports_summary.json"), "w") as f:
             json.dump(self.reports_summary, f, indent=4)
 
-    """
-    ### Run Method `run`
-
-    Runs the entire pipeline
-    """
     def run(self):
+        """
+        ### Run Method `run`
+        
+        Runs the entire pipeline
+        """
         self._open()
         self._mean_metrics()
         self._mean_reports()

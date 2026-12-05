@@ -30,6 +30,11 @@ class TrainingPipeline:
 
 
     def _model_factory(self, seed: int):
+        """
+        ### Model Factory `_model_factory`
+
+        Create a new nth model used for training (fitting) with a difference at each `i`
+        """
         manual_seed(seed)
         net = self.net_factory()
         self.model = HybridBundler(
@@ -43,13 +48,13 @@ class TrainingPipeline:
             verbose=self.verbose
         )
 
-    """
-    ### Open Method `_open`
-
-    Open the train and test dataset and prepare them for fitting the model, and then for running prediction on test
-    set.
-    """
     def _open(self):
+        """
+        ### Open Method `_open`
+        
+        Open the train and test dataset and prepare them for fitting the model, and then for 
+        running prediction on test set.
+        """
         # We read in the already imputed and encoded dataset
         data_path = os.path.join("..", "..", "data", "processed")
 
@@ -70,22 +75,25 @@ class TrainingPipeline:
         self.x_test = tensor(x_test.values, dtype=float32)
         self.y_test = tensor(y_test.values, dtype=long)
 
-    """
-    # Fit Method `_fit`
-
-    Fit the model on the x_train and y_train data
-    """
+    
     def _fit(self, i_th: int):
+        """
+        ### Fit Method `_fit`
+        
+        Fit the nth model on the x_train and y_train data
+        """
         self.model.fit(self.x_train, self.y_train, i_th=i_th)
 
-    """
-    ### Generate Metric Method `_generate_metric`
-
-    Generate metric for analysis on model performance later on
-    """
+    
     def _generate_metric(self, i_th: int):
+        """
+        ### Generate Metric Method `_generate_metric`
+        
+        Generate evaluation metric and classification reports for analysis on model performance
+        later on using the AnalysisPipeline
+        """
         # Seperate Predictions & Ground Truths
-        predictions = self.model.predict(self.x_test)
+        predictions = self.model.predict(self.x_test, i_th=i_th)
         ground_truth = self.y_test
 
         # Convert to Numpy Arrays
@@ -123,6 +131,12 @@ class TrainingPipeline:
 
 
     def _save(self):
+        """
+        # Save Method `_save`
+
+        Used to dump the processed metrics and classification reports in a JSON file with proper
+        identation. A summary (or mean) of all nth runs.
+        """
         base_path = os.path.join("..", "..", "data", "result", self.model.model._get_name())
 
         os.makedirs(os.path.join(base_path), exist_ok=True)
@@ -135,19 +149,32 @@ class TrainingPipeline:
             json.dump(self.probabilities, f, indent=4)
 
 
-    """
-    ### Run Method `run`
-
-    Run the entire training pipeline
-    """
     def run(self, num_of_runs: int):
+        """
+        ### Run Method `run`
+        
+        Run the entire training pipeline, fitting nth models and saving them for evaluation
+        """
         # Open Dataset
         self._open()
         # Run Training
         for i in range(num_of_runs):
             self._model_factory(seed=42 + i)
             self._fit(i_th=i)
+       
+
+    def evaluate(self, num_of_runs: int):
+        """
+        ### Evaluate Method `evaluate`
+    
+        Run the evaluation only on the already trained models, this was added to just run evaluation
+        after a mistake was discovered in a method's implementation that didn't require retraining
+        """
+        # Clear entries to prevent duplicates.
+        self.metrics, self.classification_reports, self.probabilities = [], [], []
+        self._open()
+        for i in range(num_of_runs):
+            self._model_factory(seed=42 + i)
             self._generate_metric(i_th=i)
         # Save the Metric & Report as JSON
         self._save()
-

@@ -62,12 +62,15 @@ class ImputationPipeline:
             verbose=0,
         )
 
-    """
-    ### Open Method `_open`
-
-    This method reads the dataset from the provided path and separates it into features (x) and target variable (y). It also calculates the count and percentage of missing values for each feature and stores this information in a DataFrame called `self.missing`. Raises a ValueError if the path is not provided.
-    """
     def _open(self):
+        """
+        ### Open Method `_open`
+        
+        This method reads the dataset from the provided path and separates it into features (x) 
+        and target variable (y). It also calculates the count and percentage of missing values 
+        for each feature and stores this information in a DataFrame called `self.missing`. Raises 
+        a ValueError if the path is not provided.
+        """
         if not self.path:
             raise ValueError("Path to the dataset is not provided.")
         
@@ -88,23 +91,31 @@ class ImputationPipeline:
             }
         )
 
-    """
-    ### Property Method `missing_info`
-
-    This property method provides access to the missing information of the dataset. It returns a DataFrame containing the count and percentage of missing values for each feature. If the missing information is not available, it raises a ValueError that the missing information is not available run the 'transform' method first.
-    """
+    
     @property
     def missing_info(self):
+        """
+        ### Property Method `missing_info`
+        
+        This property method provides access to the missing information of the dataset. It returns a DataFrame 
+        containing the count and percentage of missing values for each feature. If the missing information is 
+        not available, it raises a ValueError that the missing information is not available run the 'transform' 
+        method first.
+        """
         if self.missing.empty:
             raise ValueError("Missing information is not available. Please run the 'transform' method first.")
         return self.missing
 
-    """
-    ### Encoding Method `_encoding`
-
-    This method encodes the nominal features in the dataset using the `OrdinalEncoder` from the `category_encoders` library. It handles unknown categories by returning NaN values. The method also encodes the target variable using `LabelEncoder` from `sklearn.preprocessing`. After encoding, it concatenates the numeric and encoded nominal features into a single DataFrame for further processing.
-    """
+    
     def _encoding(self):
+        """
+        ### Encoding Method `_encoding`
+        
+        This method encodes the nominal features in the dataset using the `OrdinalEncoder` from the `category_encoders` library. 
+        It handles unknown categories by returning NaN values. The method also encodes the target variable using `LabelEncoder` 
+        from `sklearn.preprocessing`. After encoding, it concatenates the numeric and encoded nominal features into a single 
+        DataFrame for further processing.
+        """
         numeric_columns_df = self.x.select_dtypes(include=['number'])
         nominal_columns_df = self.x.select_dtypes(exclude=['number'])
         target = self.y
@@ -134,12 +145,15 @@ class ImputationPipeline:
         encoded_y = np.asarray(label_encoder.fit_transform(target.values.ravel()))
         self.y = DataFrame(encoded_y, columns=[self.target_column])
 
-    """
-    ### Imputation Method `_imputation`
-
-    This method performs imputation on the dataset using the `IterativeImputer` from `sklearn.impute`. It fits the imputer to the feature set and transforms it, filling in missing values based on the iterative imputation strategy. The imputed feature set is then stored back in the `self.x` attribute as a DataFrame with the original column names.
-    """
     def _imputation(self):
+        """
+        ### Imputation Method `_imputation`
+        
+        This method performs imputation on the dataset using the `IterativeImputer` from `sklearn.impute`. 
+        It fits the imputer to the feature set and transforms it, filling in missing values based on the 
+        iterative imputation strategy. The imputed feature set is then stored back in the `self.x` attribute 
+        as a DataFrame with the original column names.
+        """
         imputer = self._imputer()
         imputer.fit(self.x_train)
 
@@ -158,12 +172,17 @@ class ImputationPipeline:
         self.x_train[self.nominal_columns] = self.x_train[self.nominal_columns].round()
         self.x_test[self.nominal_columns] = self.x_test[self.nominal_columns].round()
 
-    """
-    ### Split Method `_split`
-
-    This method splits the dataset into training and testing sets using the `train_test_split` function from `sklearn.model_selection`. It uses 70% of the data for training and 30% for testing, with a fixed random state for reproducibility. The resulting training and testing sets are stored in the respective attributes: `self.x_train`, `self.x_test`, `self.y_train`, and `self.y_test`.
-    """
+    
     def _split(self):
+        """
+        ### Split Method `_split`
+        
+        This method splits the dataset into training and testing sets using the `train_test_split` 
+        function from `sklearn.model_selection`. It uses 70% of the data for training and 30% for 
+        testing, with a fixed random state for reproducibility. The resulting training and testing 
+        sets are stored in the respective attributes: `self.x_train`, `self.x_test`, `self.y_train`, 
+        and `self.y_test`.
+        """
         # Split the data into training and testing sets
         self.x_train, self.x_test, self.y_train, self.y_test = train_test_split(
             self.x, self.y, train_size=0.7, random_state=42, stratify=self.y
@@ -172,11 +191,16 @@ class ImputationPipeline:
         self.y_train = self.y_train[self.target_column]
         self.y_test = self.y_test[self.target_column]
 
-    """
-    ### Transform Method `transform`
-    This method orchestrates the entire imputation pipeline. It sequentially calls the `_open`, `_encoding`, `_imputation`, and `_split` methods to process the dataset. After completing these steps, it returns the training and testing sets for both features and target variables: `x_train`, `x_test`, `y_train`, and `y_test`, along with the lists of numerical, nominal & target columns.
-    """
     def transform(self):
+        """
+        ### Transform Method `transform`
+        
+        This method orchestrates the entire imputation pipeline. It sequentially calls the `_open`, 
+        `_encoding`, `_imputation`, and `_split` methods to process the dataset. After completing 
+        these steps, it returns the training and testing sets for both features and target variables: 
+        `x_train`, `x_test`, `y_train`, and `y_test`, along with the lists of numerical, nominal & 
+        target columns.
+        """
         self._open()
         self._encoding()
         self._split()
