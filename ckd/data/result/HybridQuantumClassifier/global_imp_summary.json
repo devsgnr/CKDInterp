@@ -1,0 +1,67 @@
+{
+    "htn": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 7.15,
+        "std": 3.17
+    },
+    "dm": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 11.51,
+        "std": 1.95
+    },
+    "sg": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 11.55,
+        "std": 1.73
+    },
+    "hemo": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 7.73,
+        "std": 1.23
+    },
+    "pcv": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 7.07,
+        "std": 1.23
+    },
+    "rbcc": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 0.55,
+        "std": 0.32
+    },
+    "rbc": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 12.47,
+        "std": 1.34
+    },
+    "pc": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 7.5,
+        "std": 1.44
+    },
+    "al": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 11.43,
+        "std": 1.94
+    },
+    "bgr": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 7.35,
+        "std": 0.95
+    },
+    "sc": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 6.05,
+        "std": 1.05
+    },
+    "bu": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 0.44,
+        "std": 0.33
+    },
+    "pe": {
+        "model_name": "HybridQuantumClassifier",
+        "mean": 9.2,
+        "std": 0.86
+    }
+}

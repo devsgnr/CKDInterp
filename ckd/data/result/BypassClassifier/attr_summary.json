@@ -1,0 +1,67 @@
+{
+    "htn": {
+        "model_name": "BypassClassifier",
+        "mean": 14.11,
+        "std": 0.67
+    },
+    "dm": {
+        "model_name": "BypassClassifier",
+        "mean": 14.41,
+        "std": 0.65
+    },
+    "sg": {
+        "model_name": "BypassClassifier",
+        "mean": 9.19,
+        "std": 0.64
+    },
+    "hemo": {
+        "model_name": "BypassClassifier",
+        "mean": 6.2,
+        "std": 0.38
+    },
+    "pcv": {
+        "model_name": "BypassClassifier",
+        "mean": 5.4,
+        "std": 0.29
+    },
+    "rbcc": {
+        "model_name": "BypassClassifier",
+        "mean": 0.4,
+        "std": 0.23
+    },
+    "rbc": {
+        "model_name": "BypassClassifier",
+        "mean": 13.91,
+        "std": 0.55
+    },
+    "pc": {
+        "model_name": "BypassClassifier",
+        "mean": 8.9,
+        "std": 0.32
+    },
+    "al": {
+        "model_name": "BypassClassifier",
+        "mean": 8.61,
+        "std": 0.92
+    },
+    "bgr": {
+        "model_name": "BypassClassifier",
+        "mean": 6.18,
+        "std": 0.31
+    },
+    "sc": {
+        "model_name": "BypassClassifier",
+        "mean": 4.06,
+        "std": 0.2
+    },
+    "bu": {
+        "model_name": "BypassClassifier",
+        "mean": 0.53,
+        "std": 0.2
+    },
+    "pe": {
+        "model_name": "BypassClassifier",
+        "mean": 8.09,
+        "std": 0.33
+    }
+}

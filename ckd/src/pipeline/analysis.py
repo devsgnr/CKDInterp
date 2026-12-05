@@ -14,9 +14,13 @@ class AnalysisPipeline:
     # Information Variable
     metrics: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
     reports: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
+    attributions: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
+    global_importance: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
 
     metrics_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
     reports_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
+    attr_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
+    global_imp_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
 
     def _open(self):
         """
@@ -26,6 +30,8 @@ class AnalysisPipeline:
         """
         self.metrics = json.load(open(os.path.join(self.path, self.model_name, "metrics.json")))
         self.reports = json.load(open(os.path.join(self.path, self.model_name, "classification_reports.json")))
+        self.attributions = json.load(open(os.path.join(self.path, self.model_name, "attribution.json")))
+        self.global_importance = json.load(open(os.path.join(self.path, self.model_name, "global_importance.json")))
 
     def _mean_metrics(self):
         """
@@ -49,6 +55,34 @@ class AnalysisPipeline:
                 "std": float(np.round(np.std(values, ddof=1), dp)),
             }
 
+    def _mean_attribution(self):
+        """
+        ### Mean Attribution Method `_mean_attribution`
+
+        Calculates the means of the attributions and global importance of the specified model
+        attribution and global importance
+        """
+        for key in self.attributions[0]:
+            if key == "model_id" or key == "model_name": continue
+
+            values = [run[key] for run in self.attributions]
+
+            self.attr_summary[key] = {
+                "model_name": self.model_name,
+                "mean": float(np.round(np.mean(values), 2)),
+                "std": float(np.round(np.std(values, ddof=1), 2))
+            }
+
+        for key in self.global_importance[0]:
+            if key == "model_id" or key == "model_name": continue
+        
+            values = [run[key] for run in self.global_importance]
+        
+            self.global_imp_summary[key] = {
+                "model_name": self.model_name,
+                "mean": float(np.round(np.mean(values), 2)),
+                "std": float(np.round(np.std(values, ddof=1), 2))
+            }
     
     def _mean_reports(self):
         """
@@ -96,6 +130,10 @@ class AnalysisPipeline:
             json.dump(self.metrics_summary, f, indent=4)
         with open(os.path.join(self.path, self.model_name, "reports_summary.json"), "w") as f:
             json.dump(self.reports_summary, f, indent=4)
+        with open(os.path.join(self.path, self.model_name, "attr_summary.json"), "w") as f:
+            json.dump(self.attr_summary, f, indent=4)
+        with open(os.path.join(self.path, self.model_name, "global_imp_summary.json"), "w") as f:
+            json.dump(self.global_imp_summary, f, indent=4)
 
     def run(self):
         """
@@ -106,4 +144,5 @@ class AnalysisPipeline:
         self._open()
         self._mean_metrics()
         self._mean_reports()
+        self._mean_attribution()
         self._save_summary()
