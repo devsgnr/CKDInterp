@@ -13,6 +13,24 @@ from .quantum_circuit import GHZCircuit
 import numpy as np
 from functools import reduce
 
+def BuildCircuit():
+    ghz_base = GHZCircuit()
+    
+    def map_data(x):
+        coeff = reduce(lambda m, n: m * n, np.pi - x)
+        return coeff
+    
+    feature_map = ZZFeatureMap(3, entanglement="linear", reps=1, data_map_func=map_data)
+    ansatz = RealAmplitudes(3, entanglement="linear", reps=1)
+    
+    qc = QuantumCircuit(3)
+    qc.compose(ghz_base, inplace=True)
+    qc.compose(feature_map, inplace=True)
+    qc.compose(ansatz, inplace=True)
+    
+    weights = list(ansatz.parameters) + list(ghz_base.parameters)
+
+    return qc, feature_map.parameters, weights
 
 # CreateQNN function creates a Quantum Neural Network (QNN) using the GHZCircuit
 def CreateQNN():
@@ -22,21 +40,7 @@ def CreateQNN():
     """
     backend = FakeManilaV2()
 
-    ghz_base = GHZCircuit()
-
-    def map_data(x):
-        coeff = reduce(lambda m, n: m * n, np.pi - x)
-        return coeff
-
-    feature_map = ZZFeatureMap(3, entanglement="linear", reps=1, data_map_func=map_data)
-    ansatz = RealAmplitudes(3, entanglement="linear", reps=1)
-
-    qc = QuantumCircuit(3)
-    qc.compose(ghz_base, inplace=True)
-    qc.compose(feature_map, inplace=True)
-    qc.compose(ansatz, inplace=True)
-
-    weights = list(ansatz.parameters) + list(ghz_base.parameters)
+    qc, input_params, weights = BuildCircuit()
 
     estimator = AerEstimator.from_backend(backend=backend)
     pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
@@ -52,7 +56,7 @@ def CreateQNN():
         circuit=qc,
         estimator=estimator,
         pass_manager=pm,
-        input_params=feature_map.parameters,
+        input_params=input_params,
         weight_params=weights,
         gradient=gradient,
         input_gradients=True,
