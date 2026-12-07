@@ -18,6 +18,22 @@ Chronic kidney disease (CKD) is a progressive loss of kidney function that often
 
 ---
 
+### Training setup
+
+All three models were trained from scratch using the same optimization hyperparameters, data partitioning, and random seeds (`42 + i`, for `i = 0–9`), with nothing shared between models. Each seed's trained model is saved separately and evaluated from disk.
+
+| Parameter          | Value                              |
+| ------------------ | ---------------------------------- |
+| Loss function      | `nn.CrossEntropyLoss`              |
+| Optimizer          | `optim.Adam`                       |
+| Learning rate      | `0.03`                             |
+| Batch size         | `16`                               |
+| Epochs             | `20`                               |
+| Train / test split | `80% / 20%` (280 train / 120 test) |
+| Random seeds       | `42` to `51` (10 runs)             |
+
+---
+
 ## Results
 
 All models share the same classical front end (`13 → 6 → 3`, sigmoid) and a `Linear → 2` output head. They differ only in the stage between the two.
@@ -27,8 +43,6 @@ All models share the same classical front end (`13 → 6 → 3`, sigmoid) and a 
 | HybridQuantumClassifier | 3-qubit circuit (ZZ feature map + RealAmplitudes), FakeManilaV2 noise |
 | CKDClassifier           | Matched classical stand-in: tanh network `3 → 2 → 1`                  |
 | BypassClassifier        | None (ablation): the 3 front-end outputs go straight to the head      |
-
-Each model was trained from scratch, with nothing shared between models. Every architecture was trained with 10 seeds (`42 + i`, i = 0–9). Each seed's model is saved separately and evaluated from disk.
 
 ### Predictive performance
 
@@ -52,23 +66,24 @@ Mean ± standard deviation over 10 seeds on the same train/test split (120 test 
 
 Method: Integrated Gradients (Captum) on all 120 test patients, with a training-set mean baseline and 20 steps. Each patient is explained with respect to their predicted class. **Global importance** is the mean absolute attribution per feature, normalised to 100%. Values are mean ± standard deviation over the 10 seeds.
 
-| Feature                     | Hybrid (%) | Classical (%) | Bypass (%)   |
-| --------------------------- | ---------- | ------------- | ------------ |
-| Hypertension (htn)          | _pending_  | 16.22 ± 1.15  | 14.27 ± 0.68 |
-| Diabetes mellitus (dm)      | _pending_  | 15.35 ± 1.01  | 14.58 ± 0.64 |
-| Red blood cells (rbc)       | _pending_  | 15.06 ± 0.69  | 14.07 ± 0.55 |
-| Pus cell (pc)               | _pending_  | 9.54 ± 0.42   | 9.01 ± 0.32  |
-| Pedal edema (pe)            | _pending_  | 8.24 ± 0.46   | 8.20 ± 0.33  |
-| Albumin (al)                | _pending_  | 7.94 ± 1.76   | 8.65 ± 0.94  |
-| Specific gravity (sg)       | _pending_  | 6.99 ± 0.95   | 8.73 ± 0.65  |
-| Hemoglobin (hemo)           | _pending_  | 5.47 ± 0.49   | 5.97 ± 0.39  |
-| Packed cell volume (pcv)    | _pending_  | 5.11 ± 0.54   | 5.36 ± 0.30  |
-| Blood glucose random (bgr)  | _pending_  | 4.82 ± 0.53   | 6.23 ± 0.32  |
-| Serum creatinine (sc)       | _pending_  | 3.85 ± 0.35   | 3.98 ± 0.20  |
-| Red blood cell count (rbcc) | _pending_  | 0.81 ± 0.30   | 0.41 ± 0.23  |
-| Blood urea (bu)             | _pending_  | 0.60 ± 0.24   | 0.54 ± 0.21  |
+| Feature                     | Hybrid (%)   | Classical (%) | Bypass (%)   |
+| --------------------------- | ------------ | ------------- | ------------ |
+| Hypertension (htn)          | 7.15 ± 3.17  | 16.22 ± 1.15  | 14.27 ± 0.68 |
+| Diabetes mellitus (dm)      | 11.51 ± 1.95 | 15.35 ± 1.01  | 14.58 ± 0.64 |
+| Red blood cells (rbc)       | 12.47 ± 1.34 | 15.06 ± 0.69  | 14.07 ± 0.55 |
+| Pus cell (pc)               | 7.50 ± 1.44  | 9.54 ± 0.42   | 9.01 ± 0.32  |
+| Pedal edema (pe)            | 9.20 ± 0.86  | 8.24 ± 0.46   | 8.20 ± 0.33  |
+| Albumin (al)                | 11.43 ± 1.94 | 7.94 ± 1.76   | 8.65 ± 0.94  |
+| Specific gravity (sg)       | 11.55 ± 1.73 | 6.99 ± 0.95   | 8.73 ± 0.65  |
+| Hemoglobin (hemo)           | 7.73 ± 1.23  | 5.47 ± 0.49   | 5.97 ± 0.39  |
+| Packed cell volume (pcv)    | 7.07 ± 1.23  | 5.11 ± 0.54   | 5.36 ± 0.30  |
+| Blood glucose random (bgr)  | 7.35 ± 0.95  | 4.82 ± 0.53   | 6.23 ± 0.32  |
+| Serum creatinine (sc)       | 6.05 ± 1.05  | 3.85 ± 0.35   | 3.98 ± 0.20  |
+| Red blood cell count (rbcc) | 0.55 ± 0.32  | 0.80 ± 0.30   | 0.41 ± 0.23  |
+| Blood urea (bu)             | 0.44 ± 0.33  | 0.60 ± 0.24   | 0.54 ± 0.21  |
 
+- **The hybrid model redistributes importance from comorbidity flags to renal and hematological markers.** Compared to the matched classical and ablated models, `HybridQuantumClassifier` lowers reliance on hypertension (`-9.07` and `-7.12` pp) and diabetes (`-3.84` and `-3.07` pp), reallocating attribution mass toward specific gravity (`+4.56` and `+2.82` pp), albumin (`+3.49` and `+2.78` pp), blood glucose (`+2.53` and `+1.12` pp), hemoglobin (`+2.26` and `+1.76` pp), and serum creatinine (`+2.20` and `+2.07` pp)—yielding a total absolute attribution shift of `35.91%` against the matched classical model and `26.80%` against the ablated model.
 - **The classical and ablated models agree closely.** Both rank hypertension, diabetes and red blood cells highest (together about 43–47% of total importance), so adding a classical 3 → 1 bottleneck barely changes feature reliance.
 - **The ablated model is more stable across seeds.** Its standard deviations are about half those of the classical model for most features.
-- **Some patterns hold in both classical models.** Red blood cell count and blood urea contribute least (under 1%). Pus cell and pedal edema have nearly identical importance.
+- **Some patterns hold across all three models.** Red blood cell count and blood urea contribute least (under 1%) in every architecture.
 - **Feature effects point the same way across patients.** Signed and absolute mean attributions differ by less than 0.5 percentage points for every feature.
