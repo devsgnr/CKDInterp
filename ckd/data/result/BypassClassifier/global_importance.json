@@ -19,9 +19,9 @@
     {
         "model_name": "BypassClassifier",
         "model_id": "trained_model_1.pt",
-        "htn": 14.5,
+        "htn": 14.49,
         "dm": 15.2,
-        "sg": 8.14,
+        "sg": 8.15,
         "hemo": 5.48,
         "pcv": 5.1,
         "rbcc": 0.02,
@@ -62,7 +62,7 @@
         "rbc": 14.23,
         "pc": 8.94,
         "al": 9.61,
-        "bgr": 6.2,
+        "bgr": 6.21,
         "sc": 3.98,
         "bu": 0.59,
         "pe": 8.33
@@ -72,7 +72,7 @@
         "model_id": "trained_model_4.pt",
         "htn": 14.25,
         "dm": 15.62,
-        "sg": 8.51,
+        "sg": 8.52,
         "hemo": 5.84,
         "pcv": 5.25,
         "rbcc": 0.38,
@@ -140,7 +140,7 @@
         "model_id": "trained_model_8.pt",
         "htn": 15.05,
         "dm": 15.31,
-        "sg": 9.07,
+        "sg": 9.08,
         "hemo": 6.02,
         "pcv": 5.46,
         "rbcc": 0.48,
@@ -167,6 +167,6 @@
         "bgr": 6.18,
         "sc": 4.1,
         "bu": 0.51,
-        "pe": 7.95
+        "pe": 7.94
     }
 ]

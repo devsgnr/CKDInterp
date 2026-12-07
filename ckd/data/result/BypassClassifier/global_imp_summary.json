@@ -11,7 +11,7 @@
     },
     "sg": {
         "model_name": "BypassClassifier",
-        "mean": 8.73,
+        "mean": 8.74,
         "std": 0.65
     },
     "hemo": {
@@ -46,7 +46,7 @@
     },
     "bgr": {
         "model_name": "BypassClassifier",
-        "mean": 6.23,
+        "mean": 6.24,
         "std": 0.32
     },
     "sc": {

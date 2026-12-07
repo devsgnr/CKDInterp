@@ -1,28 +1,28 @@
 {
     "htn": {
         "model_name": "CKDClassifier",
-        "mean": 16.2,
+        "mean": 16.19,
         "std": 1.15
     },
     "dm": {
         "model_name": "CKDClassifier",
-        "mean": 15.33,
+        "mean": 15.32,
         "std": 1.0
     },
     "sg": {
         "model_name": "CKDClassifier",
-        "mean": 7.03,
+        "mean": 7.04,
         "std": 0.97
     },
     "hemo": {
         "model_name": "CKDClassifier",
-        "mean": 5.53,
+        "mean": 5.54,
         "std": 0.51
     },
     "pcv": {
         "model_name": "CKDClassifier",
-        "mean": 5.12,
-        "std": 0.53
+        "mean": 5.13,
+        "std": 0.52
     },
     "rbcc": {
         "model_name": "CKDClassifier",
@@ -31,13 +31,13 @@
     },
     "rbc": {
         "model_name": "CKDClassifier",
-        "mean": 15.04,
+        "mean": 15.03,
         "std": 0.68
     },
     "pc": {
         "model_name": "CKDClassifier",
         "mean": 9.52,
-        "std": 0.41
+        "std": 0.42
     },
     "al": {
         "model_name": "CKDClassifier",
@@ -46,7 +46,7 @@
     },
     "bgr": {
         "model_name": "CKDClassifier",
-        "mean": 4.82,
+        "mean": 4.83,
         "std": 0.52
     },
     "sc": {
@@ -61,7 +61,7 @@
     },
     "pe": {
         "model_name": "CKDClassifier",
-        "mean": 8.23,
+        "mean": 8.22,
         "std": 0.45
     }
 }

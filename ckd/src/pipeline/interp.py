@@ -120,6 +120,7 @@ class InterpretabilityPipeline:
         _baseline = _train_mean.expand_as(self.test_set)
 
         _attr = self.ig.attribute(
+            method="riemann_trapezoid",
             inputs=self.test_set,
             baselines=_baseline,
             n_steps=20,
@@ -169,7 +170,7 @@ class InterpretabilityPipeline:
         """
         self._open()
         for i in range(num_of_runs):
-            self._model_factory(42)
+            self._model_factory(42 + i)
             self._load_model(i_th=i)
             self._ig_factory()
             self._get_predictions()
