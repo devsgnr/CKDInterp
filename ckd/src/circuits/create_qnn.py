@@ -22,6 +22,10 @@ def BuildCircuit():
     
     feature_map = ZZFeatureMap(3, entanglement="linear", reps=1, data_map_func=map_data)
     ansatz = RealAmplitudes(3, entanglement="linear", reps=1)
+
+    def draw():
+        feature_map.decompose().draw(output="latex", style="bw", filename="../../../images/zz_feature_map.pdf")
+        ansatz.decompose().draw(output="latex", style="bw", filename="../../../images/real_amplitudes.pdf")
     
     qc = QuantumCircuit(3)
     qc.compose(ghz_base, inplace=True)
@@ -30,7 +34,7 @@ def BuildCircuit():
     
     weights = list(ansatz.parameters) + list(ghz_base.parameters)
 
-    return qc, feature_map.parameters, weights
+    return qc, feature_map.parameters, weights, draw
 
 # CreateQNN function creates a Quantum Neural Network (QNN) using the GHZCircuit
 def CreateQNN():
@@ -40,7 +44,7 @@ def CreateQNN():
     """
     backend = FakeManilaV2()
 
-    qc, input_params, weights = BuildCircuit()
+    qc, input_params, weights, _ = BuildCircuit()
 
     estimator = AerEstimator.from_backend(backend=backend)
     pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
