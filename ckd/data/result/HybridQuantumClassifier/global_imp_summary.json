@@ -62,6 +62,6 @@
     "pe": {
         "model_name": "HybridQuantumClassifier",
         "mean": 9.2,
-        "std": 0.86
+        "std": 0.87
     }
 }
