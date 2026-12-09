@@ -4,23 +4,30 @@ import json
 import os
 import numpy as np
 
+from utilities.calibration import plot
+
 @dataclass
 class AnalysisPipeline:
     model_name: str = field(default_factory=str, compare=False, repr=False)
 
     # Default Path
     path = os.path.join("..", "..", "data", "result")
+    image_path = os.path.join("..", "..", "..", "images")
 
     # Information Variable
     metrics: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
     reports: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
     attributions: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
     global_importance: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
+    probabilities: list[dict] = field(init=False, default_factory=list[dict], compare=False, repr=False)
 
     metrics_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
     reports_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
     attr_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
     global_imp_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
+    prob_summary: dict[str, dict] = field(init=False, default_factory=dict[str,dict], compare=False, repr=False)
+
+    prob_runs: list = field(init=False, default_factory=list, compare=False, repr=False)
 
     def _open(self):
         """
@@ -32,6 +39,7 @@ class AnalysisPipeline:
         self.reports = json.load(open(os.path.join(self.path, self.model_name, "classification_reports.json")))
         self.attributions = json.load(open(os.path.join(self.path, self.model_name, "attribution.json")))
         self.global_importance = json.load(open(os.path.join(self.path, self.model_name, "global_importance.json")))
+        self.probabilities = json.load(open(os.path.join(self.path, self.model_name, "probabilities.json")))
 
     def _mean_metrics(self):
         """
@@ -120,6 +128,28 @@ class AnalysisPipeline:
                     "std": float(np.round(np.std(values, ddof=1), 4)),
                 }
 
+    def _calibration_check(self):
+        """
+        ### Calibration Check `_calibration_check`
+        
+        Performs a calibration check for the three CKD models.
+        Reads probabilities.json (written by TrainingPipeline.evaluate) and reports:
+          - ECE (expected calibration error) per run, as mean +/- SD over runs
+          - Brier score recomputed from the same file (should match metrics.json)
+          - a pooled reliability diagram (calibration.pdf)
+        """
+        PROB_BINS = 5
+        PROB_EDGES = np.linspace(0, 1, PROB_BINS + 1)
+
+        for r in self.probabilities:
+            p = np.asarray(r["p_ckd"], dtype=float).ravel()
+            y = (np.asarray(r["y_true"]) == 0).astype(int)  # CKD is class 0
+            self.prob_runs.append((p, y))
+
+        summary = plot(self.model_name, self.prob_runs, PROB_EDGES, PROB_BINS, self.image_path)
+        self.prob_summary = summary
+        
+
     def _save_summary(self):
         """
         ### Save Metrics Summary `_save_metrics_summary`
@@ -134,6 +164,8 @@ class AnalysisPipeline:
             json.dump(self.attr_summary, f, indent=4)
         with open(os.path.join(self.path, self.model_name, "global_imp_summary.json"), "w") as f:
             json.dump(self.global_imp_summary, f, indent=4)
+        with open(os.path.join(self.path, self.model_name, "prob_summary.json"), "w") as f:
+            json.dump(self.prob_summary, f, indent=4)
 
     def run(self):
         """
@@ -145,4 +177,5 @@ class AnalysisPipeline:
         self._mean_metrics()
         self._mean_reports()
         self._mean_attribution()
+        self._calibration_check()
         self._save_summary()
