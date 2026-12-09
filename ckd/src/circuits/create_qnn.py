@@ -26,6 +26,7 @@ def BuildCircuit():
     def draw():
         feature_map.decompose().draw(output="latex", style="bw", filename="../../../images/zz_feature_map.pdf")
         ansatz.decompose().draw(output="latex", style="bw", filename="../../../images/real_amplitudes.pdf")
+        ghz_base.draw(output="latex", style="bw", filename="../../../images/ghz_circuit.pdf")
     
     qc = QuantumCircuit(3)
     qc.compose(ghz_base, inplace=True)
