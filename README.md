@@ -1,26 +1,22 @@
-## Hybrid Quantum Neural Networks with Feature Attribution for Explainable Risk Estimation of Chronic Kidney Disease
+![Graphical Abstract](./images/graphical_abstract.jpeg)
 
----
+## Hybrid Quantum Neural Networks with Feature Attribution for Explainable Probability Estimation of Chronic Kidney Disease
 
-| Research project by:         |                                         |
-| ---------------------------- | --------------------------------------- |
-| Emmanuel Watila (B.Eng)      | University of Maiduguri, Borno, Nigeria |
-| Peter Yusuf Dibal (Ph.D.)    | University of Maiduguri, Borno, Nigeria |
-| Stephen Joseph Bassi (Ph.D.) | University of Maiduguri, Borno, Nigeria |
-
----
+| Research project by:    |                                         |
+| ----------------------- | --------------------------------------- |
+| Emmanuel Ismaila Watila | University of Maiduguri, Borno, Nigeria |
+| Peter Yusuf Dibal       | University of Maiduguri, Borno, Nigeria |
+| Stephen Joseph Bassi    | University of Maiduguri, Borno, Nigeria |
 
 ### Abstract
 
-Chronic kidney disease (CKD) is a progressive loss of kidney function that often goes unnoticed until its later stages, so early and interpretable screening tools are valuable. We study a hybrid quantum-classical neural network for CKD prediction, asking both how well it performs and which clinical features it relies on. Using the UCI Chronic Kidney Disease dataset (13 features after imputation, feature selection and normalization, all fitted on the training split only), we compare three architectures that share the same classical front end (13 → 6 → 3): a **hybrid model** whose 3 → 1 stage is a 3-qubit variational circuit simulated under a FakeManilaV2 noise model; a **matched classical model** that replaces the circuit with a tanh network of the same shape; and an **ablated model** with no 3 → 1 stage. Across 10 independently seeded runs, all three reached comparable performance (≈99% accuracy, ≈98.5% CKD sensitivity), so the quantum layer did not improve predictive accuracy. Integrated Gradients, computed on all 120 test patients for every seed, showed that the models nonetheless use the features differently: the classical and ablated models rely most on hypertension, diabetes and red blood cells, while the hybrid model spreads importance more evenly and places more weight on kidney-function markers (specific gravity, albumin, serum creatinine) than on hypertension.
+Chronic kidney disease (CKD) is a progressive loss of kidney function that in some settings often goes unnoticed until its later stages, so early and interpretable screening tools are valuable. We study a hybrid quantum-classical neural network for CKD prediction, asking both how well it performs and which clinical features it relies on. Using the UCI Chronic Kidney Disease dataset (13 features after imputation, feature selection and normalization, all fitted on the training split only), we compare three architectures that share the same classical front end (`13 → 6 → 3`): a **hybrid model** whose `3 → 1` stage is a 3-qubit variational circuit simulated under a `FakeManilaV2` noise model; a **matched classical model** that replaces the circuit with a `tanh` network of the same shape; and an **ablation model** with no `3 → 1` stage (`13 → 6 → 3 → 2`). Across 10 independently seeded runs, all three reached comparable performance near ceiling accuracy (`~99.0%`), so the quantum layer did not improve predictive accuracy. However, Integrated Gradients attribution on the held-out test set showed that the models nonetheless used the features differently: the classical and ablation models rely mostly on hypertension and diabetes, while the hybrid model redistributes importance across kidney-function and hematological markers.
 
-**Keywords:** Quantum neural networks, chronic kidney disease, disease prediction, model interpretability, feature attribution
+**Keywords:** Quantum machine learning, quantum neural networks, chronic kidney disease, disease prediction, model interpretability, feature attribution
 
----
+### Training & Preprocessing Setup
 
-### Training setup
-
-All three models were trained from scratch using the same optimization hyperparameters, data partitioning, and random seeds (`42 + i`, for `i = 0–9`), with nothing shared between models. Each seed's trained model is saved separately and evaluated from disk.
+All three models were trained from scratch using identical optimization hyperparameters, leak-free preprocessing (MICE `ExtraTreesRegressor` imputation, Bergsma bias-corrected Cramér's V & Pearson correlation feature selection, and `MinMaxScaler [0, 1]` fit strictly on the training split), and random seeds (`42 + i`, for `i = 0–9`). Each seed's trained model is saved separately and evaluated from disk.
 
 | Parameter          | Value                              |
 | ------------------ | ---------------------------------- |
@@ -29,61 +25,55 @@ All three models were trained from scratch using the same optimization hyperpara
 | Learning rate      | `0.03`                             |
 | Batch size         | `16`                               |
 | Epochs             | `20`                               |
-| Train / test split | `80% / 20%` (280 train / 120 test) |
+| Train / test split | `70% / 30%` (280 train / 120 test) |
 | Random seeds       | `42` to `51` (10 runs)             |
-
----
 
 ## Results
 
-All models share the same classical front end (`13 → 6 → 3`, sigmoid) and a `Linear → 2` output head. They differ only in the stage between the two.
+All models share the same classical front end (`13 → 6 → 3`) and output unnormalized raw logits (`Linear → 2`), from which `P(CKD)` and `P(NOTCKD)` are obtained via Softmax.
 
-| Model                   | 3 → 1 stage                                                           |
-| ----------------------- | --------------------------------------------------------------------- |
-| HybridQuantumClassifier | 3-qubit circuit (ZZ feature map + RealAmplitudes), FakeManilaV2 noise |
-| CKDClassifier           | Matched classical stand-in: tanh network `3 → 2 → 1`                  |
-| BypassClassifier        | None (ablation): the 3 front-end outputs go straight to the head      |
+| Model                     | Architecture / Quantum Stage                                                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `HybridQuantumClassifier` | `13 → 6 → 3` classical front-end + 3-qubit PQC (`ParametricGHZCircuit` + `ZZFeatureMap` + `RealAmplitudes`, 9 trainable params) under `FakeManilaV2` noise |
+| `CKDClassifier`           | Matched classical stand-in: `13 → 6 → 3` + `Linear(3 → 1)` with `tanh` activation (4 trainable params)                                                     |
+| `BypassClassifier`        | Ablation baseline: direct `13 → 6 → 3 → 2` MLP bypassing the `3 → 1` stage                                                                                 |
 
-### Predictive performance
+### Predictive Performance & Probability Calibration
 
-Mean ± standard deviation over 10 seeds on the same train/test split (120 test patients: 75 CKD, 45 not CKD). CKD is the positive class.
+Mean ± standard deviation over 10 independently seeded runs on the held-out test split (120 test patients: 75 `ckd`, 45 `notckd`).
 
-| Metric        | Hybrid (quantum) | Classical (matched) | Bypass (ablation) |
-| ------------- | ---------------- | ------------------- | ----------------- |
-| Accuracy (%)  | 99.00 ± 0.53     | 98.83 ± 0.43        | 99.17 ± 0.00      |
-| F1 score (%)  | 99.19 ± 0.43     | 99.06 ± 0.35        | 99.33 ± 0.00      |
-| Precision (%) | 100.00 ± 0.00    | 99.73 ± 0.56        | 100.00 ± 0.00     |
-| Recall (%)    | 98.40 ± 0.84     | 98.40 ± 0.56        | 98.67 ± 0.00      |
-| ROC AUC (%)   | 99.68 ± 0.56     | 99.84 ± 0.03        | 99.85 ± 0.00      |
-| Brier score   | 0.0102 ± 0.0055  | 0.0106 ± 0.0025     | 0.0087 ± 0.0009   |
+| Metric        | HybridQuantum (`HybridQuantumClassifier`) | Matched Classical (`CKDClassifier`) | Ablation (`BypassClassifier`) |
+| ------------- | ----------------------------------------- | ----------------------------------- | ----------------------------- |
+| Accuracy (%)  | 99.00 ± 0.53                              | 98.83 ± 0.43                        | 99.17 ± 0.00                  |
+| F1-Score (%)  | 99.19 ± 0.43                              | 99.06 ± 0.35                        | 99.33 ± 0.00                  |
+| Precision (%) | 100.00 ± 0.00                             | 99.73 ± 0.56                        | 100.00 ± 0.00                 |
+| Recall (%)    | 98.40 ± 0.84                              | 98.40 ± 0.56                        | 98.67 ± 0.00                  |
+| ROC-AUC (%)   | 99.68 ± 0.56                              | 99.84 ± 0.03                        | 99.85 ± 0.00                  |
+| Brier Score   | 0.0102 ± 0.0055                           | 0.0106 ± 0.0025                     | 0.0087 ± 0.0009               |
+| ECE           | 0.0083 ± 0.0054                           | 0.0117 ± 0.0064                     | 0.0075 ± 0.0066               |
 
-- All three architectures perform comparably. The differences amount to 0–2 patients per run, so replacing the classical 3 → 1 stage with a quantum circuit, or removing that stage, does not change predictive performance.
-- Almost all errors are missed CKD cases (false negatives). The classical model also produced one false positive in two of its ten runs.
-- The hybrid model matches the ablated model (99.17% accuracy, 1 missed CKD patient) on 9 of 10 seeds. Its lower mean and higher variance come from a single seed (seed 42), which missed 3 CKD patients.
-- The ablated model reaches the same decision boundary on every seed, so its classification metrics have zero variance. Its Brier score still varies.
+- **Comparable near-ceiling accuracy:** All three architectures achieve ~99% accuracy with well-calibrated probabilities (`ECE < 0.012`), confirming that replacing the classical `3 → 1` stage with a noisy 3-qubit circuit does not improve predictive accuracy on this small cross-sectional cohort.
+- **Quantum circuit expressivity:** Under noiseless simulation, the 3-qubit circuit closely matches Haar-random expressibility ($D_{\text{KL}} = 0.014 \pm 0.002$ vs. Haar baseline $0.012 \pm 0.002$). Under `FakeManilaV2` noise, $D_{\text{KL}}$ increases to $0.711 \pm 0.004$, yet retains sufficient representational capacity to match classical classification accuracy.
+- **Run-to-run stability:** `BypassClassifier` converges to the exact same discrete decision boundary across all 10 seeds (`±0.00` classification std), while exhibiting minor probability-level variation (`Brier ±0.0009`, `ECE ±0.0066`).
 
-### Feature attribution
+### Global Feature Attribution
 
-Method: Integrated Gradients (Captum) on all 120 test patients, with a training-set mean baseline and 20 steps. Each patient is explained with respect to their predicted class. **Global importance** is the mean absolute attribution per feature, normalised to 100%. Values are mean ± standard deviation over the 10 seeds.
+Method: Integrated Gradients (`Captum`, `n_steps = 20`) computed against unnormalized raw logits for all 120 test patients using a feature-wise training-set mean baseline, targeting each patient's predicted class. **Global importance** is the mean absolute attribution per biomarker normalized to 100% across the 10 seeded checkpoints.
 
-| Feature                     | Hybrid (%)   | Classical (%) | Bypass (%)   |
-| --------------------------- | ------------ | ------------- | ------------ |
-| Hypertension (htn)          | 7.15 ± 3.17  | 16.22 ± 1.15  | 14.27 ± 0.68 |
-| Diabetes mellitus (dm)      | 11.51 ± 1.95 | 15.35 ± 1.01  | 14.58 ± 0.64 |
-| Red blood cells (rbc)       | 12.47 ± 1.34 | 15.06 ± 0.69  | 14.07 ± 0.55 |
-| Pus cell (pc)               | 7.50 ± 1.44  | 9.54 ± 0.42   | 9.01 ± 0.32  |
-| Pedal edema (pe)            | 9.20 ± 0.86  | 8.24 ± 0.46   | 8.20 ± 0.33  |
-| Albumin (al)                | 11.43 ± 1.94 | 7.94 ± 1.76   | 8.65 ± 0.94  |
-| Specific gravity (sg)       | 11.55 ± 1.73 | 6.99 ± 0.95   | 8.73 ± 0.65  |
-| Hemoglobin (hemo)           | 7.73 ± 1.23  | 5.47 ± 0.49   | 5.97 ± 0.39  |
-| Packed cell volume (pcv)    | 7.07 ± 1.23  | 5.11 ± 0.54   | 5.36 ± 0.30  |
-| Blood glucose random (bgr)  | 7.35 ± 0.95  | 4.82 ± 0.53   | 6.23 ± 0.32  |
-| Serum creatinine (sc)       | 6.05 ± 1.05  | 3.85 ± 0.35   | 3.98 ± 0.20  |
-| Red blood cell count (rbcc) | 0.55 ± 0.32  | 0.80 ± 0.30   | 0.41 ± 0.23  |
-| Blood urea (bu)             | 0.44 ± 0.33  | 0.60 ± 0.24   | 0.54 ± 0.21  |
+| Feature                       | HybridQuantum (%) | Matched Classical (%) | Ablation (%) | Shift vs. Classical (pp) | Shift vs. Ablation (pp) |
+| ----------------------------- | ----------------- | --------------------- | ------------ | ------------------------ | ----------------------- |
+| Red blood cells (`rbc`)       | 12.47 ± 1.34      | 15.06 ± 0.69          | 14.07 ± 0.55 | -2.59                    | -1.60                   |
+| Specific gravity (`sg`)       | 11.55 ± 1.73      | 7.00 ± 0.95           | 8.74 ± 0.65  | +4.55                    | +2.81                   |
+| Diabetes mellitus (`dm`)      | 11.51 ± 1.95      | 15.35 ± 1.01          | 14.58 ± 0.64 | -3.84                    | -3.07                   |
+| Albumin (`al`)                | 11.43 ± 1.94      | 7.94 ± 1.76           | 8.65 ± 0.94  | +3.49                    | +2.78                   |
+| Pedal edema (`pe`)            | 9.20 ± 0.87       | 8.24 ± 0.46           | 8.20 ± 0.33  | +0.96                    | +1.00                   |
+| Hemoglobin (`hemo`)           | 7.73 ± 1.23       | 5.47 ± 0.49           | 5.97 ± 0.39  | +2.26                    | +1.76                   |
+| Pus cell (`pc`)               | 7.50 ± 1.44       | 9.53 ± 0.42           | 9.01 ± 0.32  | -2.03                    | -1.51                   |
+| Blood glucose random (`bgr`)  | 7.35 ± 0.95       | 4.82 ± 0.53           | 6.24 ± 0.32  | +2.53                    | +1.11                   |
+| Hypertension (`htn`)          | 7.15 ± 3.17       | 16.22 ± 1.15          | 14.27 ± 0.68 | -9.07                    | -7.12                   |
+| Packed cell volume (`pcv`)    | 7.07 ± 1.23       | 5.12 ± 0.53           | 5.36 ± 0.30  | +1.95                    | +1.71                   |
+| Serum creatinine (`sc`)       | 6.05 ± 1.05       | 3.85 ± 0.35           | 3.98 ± 0.20  | +2.20                    | +2.07                   |
+| Red blood cell count (`rbcc`) | 0.55 ± 0.32       | 0.80 ± 0.30           | 0.41 ± 0.23  | -0.25                    | +0.14                   |
+| Blood urea (`bu`)             | 0.44 ± 0.33       | 0.61 ± 0.24           | 0.54 ± 0.21  | -0.17                    | -0.10                   |
 
-- **The hybrid model redistributes importance from comorbidity flags to renal and hematological markers.** Compared to the matched classical and ablated models, `HybridQuantumClassifier` lowers reliance on hypertension (`-9.07` and `-7.12` pp) and diabetes (`-3.84` and `-3.07` pp), reallocating attribution mass toward specific gravity (`+4.56` and `+2.82` pp), albumin (`+3.49` and `+2.78` pp), blood glucose (`+2.53` and `+1.12` pp), hemoglobin (`+2.26` and `+1.76` pp), and serum creatinine (`+2.20` and `+2.07` pp)—yielding a total absolute attribution shift of `35.91%` against the matched classical model and `26.80%` against the ablated model.
-- **The classical and ablated models agree closely.** Both rank hypertension, diabetes and red blood cells highest (together about 43–47% of total importance), so adding a classical 3 → 1 bottleneck barely changes feature reliance.
-- **The ablated model is more stable across seeds.** Its standard deviations are about half those of the classical model for most features.
-- **Some patterns hold across all three models.** Red blood cell count and blood urea contribute least (under 1%) in every architecture.
-- **Feature effects point the same way across patients.** Signed and absolute mean attributions differ by less than 0.5 percentage points for every feature.
+- **Systematic attribution redistribution:** Compared to both classical baselines, `HybridQuantumClassifier` reduces reliance on broad comorbidity flags (`htn` by `-9.07` and `-7.12` pp; `dm` by `-3.84` and `-3.07` pp) and redistributes attribution mass toward renal and hematological markers (`sg`, `al`, `bgr`, `hemo`, `sc`, `pcv`), producing a Total Variation Distance ($\text{TVD} = \frac{1}{2}\sum_i |\Delta_i|$) shift of **`17.95%`** against `CKDClassifier` ($\sum_i |\Delta_i| = 35.89\%$) and **`13.39%`** against `BypassClassifier` ($\sum_i |\Delta_i| = 26.78\%$).
